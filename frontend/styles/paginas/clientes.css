@@ -1,0 +1,353 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGINA CLIENTES
+   Lista com busca a esquerda, detalhes + historico a direita.
+   Mobile: ver mobile/mobile-clientes.css
+══════════════════════════════════════════════════════════════ */
+
+#clientes-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+}
+
+#clientes-page .main-bg {
+  grid-column: 2;
+  padding: 40px 48px 32px;
+}
+
+#clientes-page .main {
+  display: flex;
+  flex-direction: column;
+}
+
+.clientes-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Lista */
+.clientes-lista-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--cor-1);
+  border: 1px solid var(--pg-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+}
+
+.clientes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 64vh;
+  overflow-y: auto;
+}
+
+.cliente-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cliente-item:hover {
+  background: var(--pg-fundo-suave);
+}
+
+.cliente-item.ativo {
+  background: var(--cor-p2);
+}
+
+.cliente-item:focus-visible {
+  outline: 2px solid var(--cor-p1);
+  outline-offset: -2px;
+}
+
+.cliente-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cliente-info h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pg-texto);
+}
+
+.cliente-info span {
+  font-size: 0.78rem;
+  color: var(--pg-suave);
+}
+
+.cliente-seta {
+  display: none;
+  color: var(--pg-suave);
+}
+
+.clientes-vazio {
+  padding: 16px 8px;
+  font-size: 0.85rem;
+  color: var(--pg-suave);
+}
+
+/* Detalhes */
+.cliente-detalhes-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--cor-1);
+  border: 1px solid var(--pg-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+}
+
+.btn-voltar-cliente {
+  display: none;
+}
+
+.cliente-detalhes-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1e7e1;
+}
+
+.cliente-inicial.grande {
+  width: 56px;
+  height: 56px;
+  font-size: 1.1rem;
+}
+
+.cliente-detalhes-nome {
+  flex: 1;
+  min-width: 0;
+}
+
+.cliente-detalhes-nome h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--pg-texto);
+  overflow-wrap: anywhere;
+}
+
+.cliente-detalhes-nome span {
+  font-size: 0.85rem;
+  color: var(--pg-suave);
+}
+
+.btn-excluir-cliente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #f1d3cc;
+  border-radius: 11px;
+  background: var(--cor-1);
+  color: #a8382a;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-excluir-cliente:hover {
+  background: #fbefec;
+}
+
+.btn-excluir-cliente svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-excluir-cliente svg path {
+  stroke: currentColor;
+}
+
+.cliente-metricas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metrica-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #faf5f1;
+}
+
+.metrica-label {
+  font-size: 0.78rem;
+  color: var(--pg-suave);
+}
+
+.metrica-valor {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--pg-texto);
+}
+
+/* Historico */
+.secao-titulo {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pg-texto);
+}
+
+.agendamentos-historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.agendamento-historico-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.historico-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--cor-p2);
+  color: var(--pg-chip);
+  line-height: 1.2;
+}
+
+.agendamento-historico-card:not(:first-child) .historico-data {
+  background: var(--pg-fundo-suave);
+  color: #6b605b;
+}
+
+.historico-data strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.historico-data span {
+  font-size: 0.7rem;
+}
+
+.historico-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--pg-borda);
+  border-radius: 14px;
+}
+
+.historico-info p {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pg-texto);
+}
+
+.historico-servicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.historico-vazio {
+  font-size: 0.85rem;
+  color: var(--pg-suave);
+}
+
+.overlay-cliente {
+  display: none;
+}
+
+/* Modal nova cliente */
+.modal-cliente {
+  width: 420px;
+  height: fit-content;
+  max-height: 92vh;
+  gap: 20px;
+}
+
+.modal-cliente .header-modal {
+  align-items: flex-start;
+}
+
+.modal-cliente .header-modal h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.modal-cliente .main-modal {
+  overflow-y: auto;
+}
+
+.modal-cliente form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-cliente form label {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.modal-cliente form input {
+  height: 46px;
+  margin-bottom: 18px;
+  padding: 0 14px;
+  border: 1px solid #e9dfd9;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.modal-cliente form input:focus {
+  border-color: var(--cor-p1);
+  box-shadow: 0 0 0 4px rgba(188, 122, 97, 0.14);
+}
+
+.modal-cliente .footer-modal .btn {
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px rgba(188, 122, 97, 0.3);
+}
+
+.modal-cliente .footer-modal .btn:hover {
+  border: none;
+  background: #a9674f;
+  color: var(--cor-1);
+}
+
+@media (max-width: 900px) {
+  #clientes-page .main-bg {
+    padding: 16px 16px 40px;
+  }
+}

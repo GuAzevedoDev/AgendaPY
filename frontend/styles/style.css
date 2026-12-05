@@ -1,0 +1,32 @@
+/* importacoes global */
+@import './global/global.css';
+@import './global/header.css';
+
+/* importacoes componentes */
+@import './componentes/cores.css';
+@import './componentes/botoes.css';
+@import './componentes/tipografia.css';
+@import './componentes/modal-container.css';
+@import './componentes/campos-anamnese.css';
+@import './componentes/pagina.css';
+
+/* importacoes paginas */
+@import './paginas/login.css';
+@import './home/layout.css';
+@import './home/profissionais.css';
+@import './home/calendario.css';
+@import './home/agenda.css';
+@import './home/novo-agendamento.css';
+@import './home/modais-agenda.css';
+@import './home/scrollbar.css';
+@import './paginas/clientes.css';
+@import './paginas/financeiro.css';
+@import './paginas/anamnese.css';
+@import './paginas/anamnese-form.css';
+
+/* importacoes mobile */
+@import './mobile/mobile-menu.css';
+@import './mobile/mobile-agenda.css';
+@import './mobile/mobile-clientes.css';
+@import './mobile/mobile-modais.css';
+

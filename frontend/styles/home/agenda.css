@@ -1,0 +1,440 @@
+/* ══════════════════════════════════════════════════════════════
+   AGENDA DO DIA (lista de horarios)
+   Cards dos agendamentos + faixas com os horarios livres.
+   Mobile: ver mobile/mobile-agenda.css
+══════════════════════════════════════════════════════════════ */
+
+.agenda {
+  --agenda-borda: #efe5df;
+  --agenda-texto: #2b2422;
+  --agenda-suave: #8a807c;
+  --chip-fundo: var(--cor-p2);
+  --chip-texto: #8a4a33;
+  --receber: #e0a86b;
+  --receber-fundo: #fdf0e3;
+  --receber-texto: #8a5a1f;
+  --pago: #6fae84;
+  --pago-fundo: #e6f2ea;
+  --pago-texto: #2f6b45;
+
+  margin-left: 40px;
+  padding: 24px;
+  background: var(--cor-1);
+  border: 1px solid var(--agenda-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+  color: var(--agenda-texto);
+}
+
+/* Cabecalho: titulo, dia e resumo */
+.cabecalho-agenda {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cabecalho-agenda h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--agenda-texto);
+}
+
+.cabecalho-agenda .dia-semana {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--agenda-suave);
+}
+
+.agenda-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resumo-item {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: #f5efeb;
+  color: #5f5551;
+}
+
+.resumo-item.pago {
+  background: var(--pago-fundo);
+  color: var(--pago-texto);
+}
+
+.resumo-item.receber {
+  background: var(--receber-fundo);
+  color: var(--receber-texto);
+}
+
+/* Abas de periodo */
+.filtro-periodo {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: #f7f1ed;
+}
+
+.filtro-periodo button {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--agenda-suave);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.filtro-periodo button:hover {
+  color: var(--agenda-texto);
+}
+
+.filtro-periodo button.ativo {
+  background: var(--cor-1);
+  border-color: var(--agenda-borda);
+  color: var(--agenda-texto);
+}
+
+/* Lista */
+.agenda .agenda-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 62vh;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+.horarioTudo {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.horarioTudo .horario {
+  padding-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--agenda-texto);
+}
+
+/* Faixa de horarios livres */
+.horarioTudo.livre-grupo .horario {
+  padding-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--agenda-suave);
+}
+
+.livres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-livre,
+.ver-mais-livres {
+  padding: 7px 12px;
+  border: 1px dashed #d9c7bd;
+  border-radius: 10px;
+  background: var(--cor-1);
+  font-size: 0.8rem;
+  color: #6b605b;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.slot-livre:hover,
+.slot-livre:focus-visible {
+  border-style: solid;
+  border-color: var(--cor-p1);
+  background: var(--cor-p2);
+  color: var(--chip-texto);
+  outline: none;
+}
+
+.ver-mais-livres {
+  border-style: solid;
+  border-color: transparent;
+  background: none;
+  color: var(--cor-p1);
+  font-weight: 500;
+}
+
+.ver-mais-livres:hover {
+  background: var(--cor-p2);
+}
+
+.livre-grupo:not(.mostrar-todos) .slot-extra {
+  display: none;
+}
+
+/* Card de agendamento */
+.card-agendamento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--cor-1);
+  border: 1px solid var(--agenda-borda);
+  border-left: 4px solid var(--receber);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.card-agendamento:hover {
+  box-shadow: 0 6px 18px rgba(120, 60, 20, 0.08);
+}
+
+.horarioTudo.confirmado .card-agendamento {
+  border-left-color: var(--pago);
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-agendamento .cliente {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.card-topo-direita {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tag-status {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag-status.receber {
+  background: var(--receber-fundo);
+  color: var(--receber-texto);
+}
+
+.tag-status.pago {
+  background: var(--pago-fundo);
+  color: var(--pago-texto);
+}
+
+.card-info {
+  margin-top: -4px;
+  font-size: 0.78rem;
+  color: var(--agenda-suave);
+}
+
+.card-servicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Etiqueta de servico (usada tambem em clientes e nos modais) */
+.chip-servico {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cor-p2);
+  color: #8a4a33;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.card-observacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #6b605b;
+}
+
+.card-observacao svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-acoes {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-registrar-pag {
+  padding: 6px 12px;
+  border: 1px solid #ecd6cc;
+  border-radius: 9px;
+  background: var(--cor-1);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cor-p1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-registrar-pag:hover {
+  background: var(--cor-p2);
+}
+
+/* Atalho "Editar" ao lado de "Registrar pagamento" */
+.btn-editar-card {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--agenda-suave);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.btn-editar-card:hover {
+  background: #f7f1ed;
+  color: var(--agenda-texto);
+}
+
+.card-agendamento .detalhes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 0;
+  border-radius: 8px;
+  color: var(--agenda-suave);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.card-agendamento .detalhes:hover,
+.card-agendamento .detalhes.ativo {
+  background: #f7f1ed;
+  color: var(--agenda-texto);
+}
+
+/* Linha "agora": bolinha, linha e horario */
+.linha-agora {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 70px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--cor-p1);
+}
+
+.linha-agora::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-p1);
+}
+
+.linha-agora::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: var(--cor-p1);
+}
+
+.linha-agora span {
+  order: 2;
+  white-space: nowrap;
+}
+
+/* Menu dos tres pontos */
+.detalhes-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 100;
+  min-width: 210px;
+  padding: 6px;
+  margin: 0;
+  background-color: var(--cor-1);
+  border: 1px solid var(--agenda-borda);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(43, 36, 34, 0.14);
+  list-style: none;
+  cursor: default;
+}
+
+.detalhes-menu.ativo {
+  display: block;
+}
+
+.detalhes-menu li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--agenda-texto);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.detalhes-menu li:hover {
+  background-color: #f7f1ed;
+}
+
+.detalhes-menu li.opcao-excluir {
+  color: #a8382a;
+}
+
+.detalhes-menu li.opcao-excluir:hover {
+  background-color: #fbefec;
+}
+
+/* Aviso de erro dos modais */
+.aviso-modal {
+  font-size: 0.875rem;
+  color: #a8382a;
+  margin-top: 10px;
+}
+
+.aviso-modal:empty {
+  display: none;
+}

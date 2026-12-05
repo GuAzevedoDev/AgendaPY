@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
+  <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <title>Ficha de Anamnese</title>
+  <script type="module" src="/static/js/anamnese_form.js"></script>
+  <link rel="stylesheet" href="/static/styles/style.css">
+</head>
+
+<body id="anamnese-form-page">
+  <button type="button" class="btn-menu-mobile" aria-label="Abrir menu">
+    <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M1 9H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M1 17H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
+  <div class="overlay-menu-mobile"></div>
+
+<div class="anamnese-loading-fundo"></div>
+<img src="/static/imgs/logo_borboleta.svg" alt="Logo" class="anamnese-loading-logo">
+
+<main class="anamnese-form-bg">
+  <div class="anamnese-form-card">
+    <div class="anamnese-form-topo">
+      <h1 class="cor-p1 titulo">Ficha de Anamnese</h1>
+      <span class="texto-menor cor-3">Leva poucos minutos — pode responder no seu ritmo.</span>
+    </div>
+
+    <div class="anamnese-progresso">
+      <div class="anamnese-progresso-barra">
+        <div class="anamnese-progresso-preenchido"></div>
+      </div>
+      <span class="anamnese-progresso-texto texto-menor cor-3"></span>
+    </div>
+
+    <form id="formAnamnesePublica" novalidate>
+      <div class="anamnese-etapas"></div>
+    </form>
+
+    <div class="anamnese-form-nav">
+      <button type="button" class="btn-secundario anamnese-btn-voltar" hidden>Voltar</button>
+      <button type="button" class="btn anamnese-btn-avancar" form="formAnamnesePublica">Próximo</button>
+    </div>
+
+    <div class="anamnese-sucesso" hidden>
+      <h2 class="cor-p1">Ficha enviada! ✓</h2>
+      <p class="cor-3">Obrigado por responder. A equipe já recebeu suas informações.</p>
+    </div>
+
+    <span class="anamnese-aviso"></span>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.6.0/cleave.min.js"></script>
+</body>
+
+</html>

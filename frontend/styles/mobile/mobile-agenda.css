@@ -1,0 +1,292 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGINA AGENDA — MOBILE
+   Topo compacto (mes + setas + Hoje ao lado do menu), profissionais
+   em botoes, semana rolavel e a lista do dia com bastante respiro.
+══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  #home .main-bg {
+    padding: 16px 16px 110px;
+  }
+
+  #home .main {
+    display: block;
+  }
+
+  /* Topo: fica na mesma linha do botao de menu */
+  .header-main {
+    min-height: 44px;
+    padding: 0 0 0 56px;
+    margin-bottom: 22px;
+    border-bottom: none;
+  }
+
+  .header-main .mostra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mostra-data {
+    display: block;
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mostraDia,
+  .mostraDiaSemana {
+    display: none;
+  }
+
+  .mesAno {
+    color: var(--cor-2);
+  }
+
+  .mesAno h2 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .setas-calendario {
+    gap: 6px;
+    margin-right: 0;
+  }
+
+  .setas-calendario span {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .setas-calendario span:hover,
+  .hoje:hover {
+    transform: none;
+  }
+
+  .hoje {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Profissionais */
+  .main-profissional {
+    margin-bottom: 18px;
+  }
+
+  .main-profissional h2 {
+    display: none;
+  }
+
+  .main-profissional ul {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-profissional ul li {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background: #f7f1ed;
+    scroll-snap-align: start;
+  }
+
+  .main-profissional ul li img,
+  .main-profissional ul li span {
+    display: none;
+  }
+
+  .main-profissional ul li h3 {
+    font-size: 0.85rem;
+    color: #6b605b;
+    white-space: nowrap;
+    text-transform: capitalize;
+  }
+
+  .main-profissional ul li.ativo,
+  .main-profissional ul li:hover {
+    background: #2b2422;
+  }
+
+  .main-profissional ul li.ativo h3,
+  .main-profissional ul li:hover h3 {
+    color: var(--cor-1);
+  }
+
+  /* Semana rolavel */
+  .calendario {
+    margin-bottom: 22px;
+    padding: 14px 12px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+  }
+
+  .calendario > span,
+  .cima-calendario {
+    display: none;
+  }
+
+  .dias-calendario {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dia,
+  .diaVazio {
+    flex: 0 0 48px;
+    scroll-snap-align: start;
+  }
+
+  .diaVazio {
+    display: none;
+  }
+
+  .dia {
+    width: 48px;
+    height: 64px;
+    border-radius: 14px;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.95rem;
+  }
+
+  .dia-semana-mini {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--cor-3);
+    text-transform: uppercase;
+  }
+
+  .dia.ativo .dia-semana-mini {
+    color: var(--cor-1);
+  }
+
+  /* Agenda do dia */
+  .agenda {
+    margin-left: 0;
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .cabecalho-agenda {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .cabecalho-agenda h2 {
+    font-size: 1.05rem;
+  }
+
+  .filtro-periodo {
+    display: flex;
+    width: 100%;
+    margin-bottom: 22px;
+  }
+
+  .filtro-periodo button {
+    flex: 1;
+    padding: 8px 0;
+  }
+
+  .agenda .agenda-horarios {
+    gap: 18px;
+    max-height: none;
+    padding-right: 0;
+    overflow: visible;
+  }
+
+  .horarioTudo {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .horarioTudo .horario {
+    font-size: 0.8rem;
+  }
+
+  .livres {
+    gap: 8px;
+  }
+
+  .slot-livre,
+  .ver-mais-livres {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .card-agendamento {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .card-info {
+    margin-top: -6px;
+  }
+
+  .btn-registrar-pag {
+    padding: 8px 12px;
+  }
+
+  .linha-agora {
+    margin-left: 54px;
+  }
+
+  /* "+" flutuante para novo agendamento */
+  #home .header-main .btn {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 18px;
+    font-size: 0;
+    box-shadow: 0 10px 26px rgba(188, 122, 97, 0.45);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  #home .header-main .btn::after {
+    content: "+";
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  #home .header-main .btn:active {
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 480px) {
+  .dia {
+    flex-basis: 46px;
+    width: 46px;
+    height: 60px;
+  }
+
+  #home .header-main .btn {
+    right: 16px;
+    bottom: 18px;
+    width: 54px;
+    height: 54px;
+  }
+}

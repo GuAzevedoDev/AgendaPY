@@ -1,0 +1,103 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGINA CLIENTES — MOBILE
+   A lista ocupa a tela; o historico abre de baixo para cima.
+══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  #clientes-page .main {
+    display: block;
+  }
+
+  .clientes-grid {
+    display: block;
+  }
+
+  .clientes-lista-card {
+    padding: 12px;
+  }
+
+  .clientes-lista {
+    max-height: none;
+    gap: 2px;
+  }
+
+  .cliente-item {
+    padding: 12px 8px;
+  }
+
+  .cliente-item.ativo {
+    background: none;
+  }
+
+  .cliente-seta {
+    display: block;
+  }
+
+  /* "+ Nova cliente" vira um botao quadrado com + */
+  #clientes-page .header-main .btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  #clientes-page .header-main .btn::after {
+    content: "+";
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  /* Historico em painel de baixo para cima */
+  .cliente-detalhes-secao {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 950;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 16px 28px;
+    border: none;
+    border-radius: 24px 24px 0 0;
+    transform: translateY(105%);
+    transition: transform 0.3s ease;
+  }
+
+  .cliente-detalhes-secao.painel-aberto {
+    transform: translateY(0);
+  }
+
+  .btn-voltar-cliente {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    margin-bottom: -8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--pg-fundo-suave);
+    color: var(--pg-suave);
+    cursor: pointer;
+  }
+
+  .agendamentos-historico-lista {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .overlay-cliente {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 940;
+    background: rgba(43, 36, 34, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .overlay-cliente.ativo {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

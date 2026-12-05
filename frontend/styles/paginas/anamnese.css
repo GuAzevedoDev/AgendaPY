@@ -1,0 +1,275 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGINA ANAMNESE (lista de fichas da equipe)
+   O formulario que a cliente preenche fica em anamnese-form.css.
+══════════════════════════════════════════════════════════════ */
+
+#anamnese-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+}
+
+#anamnese-page .main-bg {
+  grid-column: 2;
+  padding: 40px 48px 32px;
+}
+
+#anamnese-page .main {
+  display: flex;
+  flex-direction: column;
+}
+
+.filtro-anamnese {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filtro-anamnese .search-wrapper {
+  width: 240px;
+}
+
+/* Lista */
+.tabela-fichas-wrapper {
+  padding: 6px 22px;
+  background: var(--cor-1);
+  border: 1px solid var(--pg-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+}
+
+.tabela-fichas[hidden],
+.fichas-vazio[hidden] {
+  display: none;
+}
+
+.fichas-cabecalho,
+.ficha-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 0.9fr) 150px;
+  gap: 12px;
+  align-items: center;
+}
+
+.fichas-cabecalho {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1e7e1;
+  font-size: 0.78rem;
+  color: var(--pg-suave);
+}
+
+.ficha-linha {
+  padding: 14px 0;
+  border-bottom: 1px solid #f5ede8;
+}
+
+.ficha-linha:last-child {
+  border-bottom: none;
+}
+
+.ficha-cliente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ficha-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--pg-texto);
+}
+
+.ficha-numero {
+  font-size: 0.78rem;
+  color: var(--pg-suave);
+}
+
+.ficha-data {
+  font-size: 0.85rem;
+  color: var(--pg-texto);
+}
+
+.ficha-rotulo {
+  display: none;
+}
+
+.ficha-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-ver-ficha {
+  padding: 7px 14px;
+  border: 1px solid #ecd6cc;
+  border-radius: 10px;
+  background: var(--cor-1);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cor-p1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-ver-ficha:hover {
+  background: var(--cor-p2);
+}
+
+.btn-ver-ficha.pendente {
+  border-color: var(--cor-p1);
+  background: var(--cor-p1);
+  color: var(--cor-1);
+}
+
+.btn-ver-ficha.pendente:hover {
+  background: #a9674f;
+}
+
+.btn-excluir-ficha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--pg-suave);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.btn-excluir-ficha:hover {
+  background: #fbefec;
+  color: #a8382a;
+}
+
+.fichas-vazio {
+  padding: 28px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--pg-suave);
+}
+
+.modal-anamnese {
+  width: min(720px, 92vw);
+  height: min(720px, 88vh);
+  grid-template-columns: 1fr;
+}
+
+.modal-anamnese .main-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.anamnese-cliente-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.anamnese-secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Celular: cada ficha vira um card */
+@media (max-width: 900px) {
+  #anamnese-page .header-main {
+    flex-wrap: wrap;
+  }
+
+  .filtro-anamnese {
+    order: 3;
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 16px 0 0 -56px;
+  }
+
+  .filtro-anamnese .search-wrapper {
+    width: 100%;
+  }
+
+  .filtro-anamnese .abas {
+    display: flex;
+  }
+
+  .filtro-anamnese .abas button {
+    flex: 1;
+  }
+
+  .tabela-fichas-wrapper {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  .fichas-cabecalho {
+    display: none;
+  }
+
+  .corpo-tabela-fichas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ficha-linha,
+  .ficha-linha:last-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px;
+    background: var(--cor-1);
+    border: 1px solid var(--pg-borda);
+    border-radius: 18px;
+  }
+
+  .ficha-cliente {
+    grid-column: 1;
+  }
+
+  .ficha-status {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ficha-data {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--pg-suave);
+  }
+
+  .ficha-rotulo {
+    display: inline;
+  }
+
+  .ficha-acoes {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #f1e7e1;
+  }
+
+  .btn-ver-ficha {
+    flex: 1;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  #anamnese-page .main-bg {
+    padding: 16px 16px 40px;
+  }
+}

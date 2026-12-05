@@ -1,0 +1,225 @@
+/* ══════════════════════════════════════════════════════════════
+   MENU LATERAL
+   Desktop: barra fina so com icones, que expande ao passar o mouse
+   (ou ao navegar pelo teclado) e fica por cima do conteudo.
+   Mobile (ate 900px): vira gaveta, ver mobile/mobile-menu.css.
+══════════════════════════════════════════════════════════════ */
+
+.header-bg {
+  --menu-fechado: 76px;
+  --menu-aberto: 248px;
+  --menu-margem: 16px;
+  --menu-texto: #8a807c;
+  --menu-borda: #f1e7e1;
+
+  grid-column: 1;
+  width: calc(var(--menu-fechado) + var(--menu-margem) * 2);
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: fixed;
+  top: var(--menu-margem);
+  bottom: var(--menu-margem);
+  left: var(--menu-margem);
+  z-index: 900;
+  width: var(--menu-fechado);
+  padding: 14px;
+  overflow: hidden;
+  background: var(--cor-1);
+  border: 1px solid var(--menu-borda);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+  transition:
+    width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.28s ease;
+}
+
+.header-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Logo */
+.header-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--menu-borda);
+}
+
+.header-marca-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--cor-p2);
+}
+
+.header-marca-icone img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.header-marca-texto {
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.header-marca-texto strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-2);
+}
+
+.header-marca-texto small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--menu-texto);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Itens */
+.header menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header menu li a,
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 13px;
+  border-radius: 14px;
+  color: var(--menu-texto);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.header menu li a svg,
+.btn-logout svg {
+  flex-shrink: 0;
+}
+
+.header menu li a:hover {
+  background: var(--cor-p2);
+  color: var(--cor-p1);
+}
+
+.header menu li.ativo a {
+  background: var(--cor-p1);
+  color: var(--cor-1);
+  box-shadow: 0 8px 18px rgba(188, 122, 97, 0.3);
+}
+
+.header menu li a:focus-visible,
+.btn-logout:focus-visible,
+.header-marca:focus-visible {
+  outline: 2px solid var(--cor-p1);
+  outline-offset: 2px;
+}
+
+/* Usuario + sair */
+.usuario-header {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--menu-borda);
+}
+
+.usuario-foto {
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cor-p2);
+}
+
+.usuario-text {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.usuario-text h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-2);
+  text-transform: capitalize;
+}
+
+.usuario-text span {
+  font-size: 0.78rem;
+  color: var(--menu-texto);
+  text-transform: capitalize;
+}
+
+.btn-logout {
+  grid-column: 1 / -1;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background: #fbefec;
+  color: #a8382a;
+}
+
+/* Textos que so aparecem com o menu aberto */
+.menu-rotulo,
+.header-marca-texto,
+.usuario-text {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* ---------- Desktop: abre ao passar o mouse ---------- */
+@media (min-width: 901px) {
+  .header:hover,
+  .header:focus-within {
+    width: var(--menu-aberto);
+    box-shadow: 0 24px 60px rgba(120, 60, 20, 0.16);
+  }
+
+  .header:hover .menu-rotulo,
+  .header:hover .header-marca-texto,
+  .header:hover .usuario-text,
+  .header:focus-within .menu-rotulo,
+  .header:focus-within .header-marca-texto,
+  .header:focus-within .usuario-text {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .menu-rotulo,
+  .header-marca-texto,
+  .usuario-text {
+    transition: none;
+  }
+}

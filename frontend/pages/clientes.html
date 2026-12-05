@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
+  <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <title>Clientes</title>
+  <script type="module" src="/static/js/main.js"></script>
+  <link rel="stylesheet" href="/static/styles/style.css">
+</head>
+
+<body id="clientes-page">
+  <button type="button" class="btn-menu-mobile" aria-label="Abrir menu">
+    <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M1 9H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M1 17H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
+  <div class="overlay-menu-mobile"></div>
+
+<header class="header-bg pagina-clientes">
+  <nav class="header" aria-label="Menu principal">
+    <div class="header-topo">
+      <a href="/" class="header-marca" aria-label="Studio Mali Azevedo - Agenda">
+        <span class="header-marca-icone"><img src="/static/imgs/logo_borboleta.svg" alt=""></span>
+        <span class="header-marca-texto">
+          <strong>Mali Azevedo</strong>
+          <small>Studio</small>
+        </span>
+      </a>
+      <menu>
+        <li>
+          <a href="/" data-rotulo="Agenda">
+            <svg class="menu-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5H20.5"/><path d="M8 3V6.5"/><path d="M16 3V6.5"/><path d="M8 13H8.01"/><path d="M12 13H12.01"/><path d="M16 13H16.01"/><path d="M8 16.5H8.01"/><path d="M12 16.5H12.01"/></svg>
+            <span class="menu-rotulo">Agenda</span>
+          </a>
+        </li>
+        <li class="ativo">
+          <a href="/clientes/" aria-current="page" data-rotulo="Clientes">
+            <svg class="menu-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5C3 16.5 5.9 14.5 9.5 14.5C13.1 14.5 16 16.5 16 19.5"/><path d="M15.5 4.8C17 5.3 18 6.6 18 8.2C18 9.8 17 11.1 15.5 11.6"/><path d="M18.5 14.9C20.1 15.6 21 17.1 21 19.1"/></svg>
+            <span class="menu-rotulo">Clientes</span>
+          </a>
+        </li>
+        <li class="menu-anamnese" style="display: none">
+          <a href="/anamnese/" data-rotulo="Anamnese">
+            <svg class="menu-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3H15V6H9Z"/><path d="M8.5 11H15.5"/><path d="M8.5 14.5H15.5"/><path d="M8.5 18H12.5"/></svg>
+            <span class="menu-rotulo">Anamnese</span>
+          </a>
+        </li>
+        <li>
+          <a href="/financeiro/" data-rotulo="Financeiro">
+            <svg class="menu-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10H21"/><path d="M16 14.5H17.5"/><path d="M6.5 6L15.5 3.5C16.6 3.2 17.5 3.9 17.6 5L17.7 6"/></svg>
+            <span class="menu-rotulo">Financeiro</span>
+          </a>
+        </li>
+      </menu>
+    </div>
+    <div class="usuario-header">
+      <img class="usuario-foto" src="/static/imgs/user.png" alt="">
+      <div class="usuario-text">
+        <h3 class="usuario-nome"></h3>
+        <span class="usuario-cargo"></span>
+      </div>
+      <a href="/login" class="btn-logout" title="Sair" aria-label="Sair">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H14"/><path d="M10 8L6 12L10 16"/><path d="M6 12H15"/></svg>
+        <span class="menu-rotulo">Sair</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="main-bg">
+  <div class="main">
+    <div class="header-main">
+      <div class="mostra">
+        <h2 class="titulo-pagina">Clientes</h2>
+        <span class="subtitulo-pagina clientes-contador"></span>
+      </div>
+      <button type="button" class="btn btn-nova-cliente" onclick="abreModal('cliente')" aria-label="Nova cliente">+ Nova cliente</button>
+    </div>
+
+    <div class="clientes-grid">
+      <!-- Lista de clientes -->
+      <div class="clientes-lista-card">
+        <div class="search-wrapper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.65 16.65"/></svg>
+          <input type="search" placeholder="Buscar cliente" class="search-input" aria-label="Buscar cliente">
+        </div>
+        <ul class="clientes-lista"></ul>
+      </div>
+
+      <!-- Detalhes da cliente (no celular abre de baixo para cima) -->
+      <div class="cliente-detalhes-secao">
+        <button type="button" class="btn-voltar-cliente" aria-label="Voltar para a lista">
+          <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 9H1M1 9L9 17M1 9L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="cliente-detalhes-header">
+          <div class="cliente-inicial grande"></div>
+          <div class="cliente-detalhes-nome">
+            <h2></h2>
+            <span></span>
+          </div>
+          <button type="button" class="btn-excluir-cliente" title="Excluir cliente" aria-label="Excluir cliente">
+            <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H17M6 5V3C6 2.44772 6.44772 2 7 2H11C11.5523 2 12 2.44772 12 3V5M14.5 5V17C14.5 18.1046 13.6046 19 12.5 19H5.5C4.39543 19 3.5 18.1046 3.5 17V5H14.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+          </button>
+        </div>
+
+        <div class="cliente-metricas">
+          <div class="metrica-item">
+            <span class="metrica-label">Agendamentos</span>
+            <span class="metrica-valor"></span>
+          </div>
+          <div class="metrica-item">
+            <span class="metrica-label">Último atendimento</span>
+            <span class="metrica-valor"></span>
+          </div>
+        </div>
+
+        <div class="ultimos-agendamentos">
+          <h3 class="secao-titulo">Histórico</h3>
+          <div class="agendamentos-historico-lista"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay-cliente"></div>
+</main>
+
+<dialog class="modal-cliente modal-container">
+  <div class="header-modal">
+    <div>
+      <h1 class="texto">Nova cliente</h1>
+      <span class="modal-subtitulo">Fica salva para os próximos agendamentos</span>
+    </div>
+    <button type="button" onclick="fechaModal('cliente')" aria-label="Fechar">
+      <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
+        <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="main-modal">
+    <form action="" id="formNovoCliente">
+      <label for="nomeNovoCliente">Nome</label>
+      <input type="text" id="nomeNovoCliente" placeholder="Nome completo" name="nomeNovoCliente" class="nomeNovoCliente" autocomplete="off" required>
+      <label for="numeroNovoCliente">Número</label>
+      <input type="text" id="numeroNovoCliente" placeholder="(31) 90000-0000" name="numeroNovoCliente" class="numeroNovoCliente" inputmode="tel" autocomplete="off" required>
+    </form>
+    <span class="aviso-modal" role="alert"></span>
+  </div>
+
+  <div class="footer-modal">
+    <button id="btnCadastrarCliente" class="btn" form="formNovoCliente">Cadastrar cliente</button>
+  </div>
+</dialog>
+</body>
+
+</html>
