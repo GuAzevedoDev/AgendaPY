@@ -6,6 +6,16 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* Tema claro fixo (o Chrome do Android escurecia o site sozinho) */
+:root {
+  color-scheme: light only;
+}
+
+body {
+  background: var(--cor-1);
+  color: var(--cor-2);
+}
+
 li {
   list-style: none;
 }

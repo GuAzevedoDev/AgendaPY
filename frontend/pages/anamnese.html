@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
   <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,41 +80,33 @@
   <div class="main">
     <div class="header-main">
       <div class="mostra">
-        <h2 class="cor-2 titulo">Fichas recebidas</h2>
-        <span class="sub-titulo-anamnese"><span class="contador-fichas">0</span> fichas</span>
+        <h2 class="titulo-pagina">Fichas de anamnese</h2>
+        <span class="subtitulo-pagina contador-fichas"></span>
       </div>
       <div class="filtro-anamnese">
-        <input type="text" placeholder="Pesquisar por nome..." class="busca-ficha">
-        <div class="drop-down-filtro" data-filtro="tudo">
-          <span>Todo período</span>
-          <svg width="20" height="20" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.4012 9.24534L13.0391 16.5446L5.74036 9.18242C5.53834 8.97832 5.20892 8.97728 5.00508 9.1793C4.80124 9.38132 4.79994 9.71074 5.00196 9.91432L12.5924 17.5708C12.6873 17.6665 12.8095 17.7172 12.9335 17.7239C12.9697 17.726 13.0058 17.7237 13.0414 17.7185C13.0555 17.7206 13.069 17.7239 13.083 17.7242C13.2245 17.7317 13.3688 17.6821 13.4769 17.5744L21.1331 9.98348C21.3372 9.78146 21.3385 9.4523 21.1363 9.2482C20.934 9.0441 20.6048 9.04306 20.4012 9.24534Z" />
-          </svg>
-          <ul class="opcoes-filtro">
-            <li data-opcao="tudo">Todo período</li>
-            <li data-opcao="semana">Esta semana</li>
-            <li data-opcao="mes">Este mês</li>
-          </ul>
+        <div class="search-wrapper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.65 16.65"/></svg>
+          <input type="search" placeholder="Buscar por nome" class="search-input busca-ficha" aria-label="Buscar ficha por nome">
+        </div>
+        <div class="abas filtro-periodo-anamnese" role="group" aria-label="Período">
+          <button type="button" class="ativo" data-opcao="tudo" aria-pressed="true">Tudo</button>
+          <button type="button" data-opcao="semana" aria-pressed="false">Semana</button>
+          <button type="button" data-opcao="mes" aria-pressed="false">Mês</button>
         </div>
       </div>
     </div>
 
     <div class="tabela-fichas-wrapper">
-      <table class="tabela-fichas">
-        <thead>
-          <tr>
-            <th>id</th>
-            <th>nome</th>
-            <th>numero</th>
-            <th>data</th>
-            <th>status</th>
-            <th>acoes</th>
-          </tr>
-        </thead>
-        <tbody class="corpo-tabela-fichas">
-        </tbody>
-      </table>
-      <div class="fichas-vazio" hidden>Nenhuma ficha recebida ainda.</div>
+      <div class="tabela-fichas">
+        <div class="fichas-cabecalho" aria-hidden="true">
+          <span>Cliente</span>
+          <span>Recebida</span>
+          <span>Avaliação</span>
+          <span></span>
+        </div>
+        <div class="corpo-tabela-fichas"></div>
+      </div>
+      <div class="fichas-vazio" hidden>Nenhuma ficha encontrada.</div>
     </div>
   </div>
 </main>

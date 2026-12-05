@@ -19,11 +19,15 @@ export async function iniciarClientes() {
 export async function mostrarClientes() {
   let clientes = await clienteApi.mostrarClientes();
   clienteUi.mostrarClientes(clientes, dom.clientesLista);
+  clienteUi.atualizarContador(clientes.length);
 }
 
 export async function mostraHistoricoCliente() {
   let clientesItens = document.querySelectorAll(".cliente-item");
   clientesItens.forEach((item) => {
+    item.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") item.click();
+    });
     item.addEventListener("click", async () => {
       clienteSelecionadoId = item.dataset.id;
       clienteUi.marcaClicado(item, clientesItens);
@@ -35,6 +39,7 @@ export async function mostraHistoricoCliente() {
         dadosCliente.length,
         dadosCliente[0]?.agendamento_data,
       );
+      if (!dadosCliente.length) clienteUi.mostrarHistoricoVazio();
       dadosCliente.forEach((dado) => {
         clienteUi.inserirHistorico(dado);
       });

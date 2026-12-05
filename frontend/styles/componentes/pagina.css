@@ -1,0 +1,191 @@
+/* ══════════════════════════════════════════════════════════════
+   CABECALHO COMUM DAS PAGINAS (clientes, financeiro, anamnese)
+══════════════════════════════════════════════════════════════ */
+
+:root {
+  --pg-borda: #efe5df;
+  --pg-texto: #2b2422;
+  --pg-suave: #8a807c;
+  --pg-fundo-suave: #f7f1ed;
+  --pg-chip: #8a4a33;
+  --pg-ok-fundo: #e6f2ea;
+  --pg-ok-texto: #2f6b45;
+  --pg-alerta-fundo: #fdf0e3;
+  --pg-alerta-texto: #8a5a1f;
+}
+
+.titulo-pagina {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--pg-texto);
+}
+
+.subtitulo-pagina {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--pg-suave);
+}
+
+.cartao {
+  background: var(--cor-1);
+  border: 1px solid var(--pg-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+}
+
+/* Bolinha com as iniciais */
+.cliente-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cor-p2);
+  color: var(--pg-chip);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Etiquetas de status */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-badge.concluido {
+  background: var(--pg-ok-fundo);
+  color: var(--pg-ok-texto);
+}
+
+.status-badge.pendente {
+  background: var(--pg-alerta-fundo);
+  color: var(--pg-alerta-texto);
+}
+
+/* Abas (periodo etc.) */
+.abas {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--pg-fundo-suave);
+}
+
+.abas button {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pg-suave);
+  cursor: pointer;
+}
+
+.abas button.ativo {
+  background: var(--cor-1);
+  border-color: var(--pg-borda);
+  color: var(--pg-texto);
+}
+
+/* Campo de busca com lupa */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrapper svg {
+  position: absolute;
+  left: 14px;
+  color: var(--pg-suave);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border: 1px solid #e9dfd9;
+  border-radius: 12px;
+  background: var(--cor-1);
+  font-size: 0.9rem;
+  color: var(--pg-texto);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--cor-p1);
+  box-shadow: 0 0 0 4px rgba(188, 122, 97, 0.14);
+}
+
+.search-input::placeholder {
+  color: #b5aca8;
+}
+
+:is(#clientes-page, #financeiro-page, #anamnese-page) .header-main {
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom-color: #f1e7e1;
+}
+
+:is(#clientes-page, #financeiro-page, #anamnese-page) .header-main .mostra {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Botao principal das paginas */
+.header-main .btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(188, 122, 97, 0.28);
+}
+
+.header-main .btn:hover {
+  border: none;
+  background: #a9674f;
+  color: var(--cor-1);
+}
+
+@media (max-width: 900px) {
+  /* O cabecalho divide a linha com o botao do menu */
+  #clientes-page .header-main,
+  #financeiro-page .header-main,
+  #anamnese-page .header-main {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0 0 56px;
+    margin-bottom: 20px;
+    border-bottom: none;
+  }
+
+  #clientes-page .main-bg,
+  #financeiro-page .main-bg,
+  #anamnese-page .main-bg {
+    padding: 16px 16px 40px;
+  }
+
+  .titulo-pagina {
+    font-size: 1.15rem;
+  }
+
+  .subtitulo-pagina {
+    font-size: 0.75rem;
+  }
+}

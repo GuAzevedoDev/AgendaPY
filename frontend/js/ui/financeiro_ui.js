@@ -6,7 +6,7 @@ export function formatarValor(valor) {
 export function marcarCarregando(card) {
   card.classList.remove("erro");
   card.classList.add("carregando");
-  definirValoresCard(card, "Carregando...", "Carregando...", "Carregando...");
+  definirValoresCard(card, "…", "…", "…");
 }
 
 export function mostrarValor(card, valores) {
@@ -22,7 +22,7 @@ export function mostrarValor(card, valores) {
 export function mostrarErro(card) {
   card.classList.remove("carregando");
   card.classList.add("erro");
-  definirValoresCard(card, "Erro ao buscar", "Erro ao buscar", "Erro ao buscar");
+  definirValoresCard(card, "Erro", "Erro", "Erro");
 }
 
 function definirValoresCard(card, total, pagar, receber) {
@@ -57,7 +57,7 @@ export function renderizarCards(funcionarios, grid) {
 
   if (!funcionarios.length) {
     const vazio = document.createElement("p");
-    vazio.className = "cor-3 financeiro-vazio";
+    vazio.className = "financeiro-vazio";
     vazio.textContent = "Nenhum funcionário cadastrado.";
     grid.appendChild(vazio);
     return;
@@ -71,22 +71,22 @@ export function renderizarCards(funcionarios, grid) {
       <div class="funcionario-financeiro-header">
         <div class="cliente-inicial"></div>
         <div class="funcionario-financeiro-info">
-          <h3 class="cor-2"></h3>
-          <span class="cor-3"></span>
+          <h3></h3>
+          <span></span>
         </div>
       </div>
       <div class="funcionario-financeiro-valores">
         <div class="funcionario-financeiro-valor-wrapper">
-          <span class="cor-3 funcionario-financeiro-valor-label">Faturado</span>
-          <span class="cor-2 funcionario-financeiro-valor-total">Carregando...</span>
+          <span class="funcionario-financeiro-valor-label">Faturado</span>
+          <span class="funcionario-financeiro-valor-total">…</span>
         </div>
         <div class="funcionario-financeiro-valor-wrapper">
-          <span class="cor-3 funcionario-financeiro-valor-label">A repassar</span>
-          <span class="cor-2 funcionario-financeiro-valor-pagar">Carregando...</span>
+          <span class="funcionario-financeiro-valor-label">A repassar</span>
+          <span class="funcionario-financeiro-valor-pagar">…</span>
         </div>
         <div class="funcionario-financeiro-valor-wrapper">
-          <span class="cor-3 funcionario-financeiro-valor-label">Total pós taxas</span>
-          <span class="cor-2 funcionario-financeiro-valor-receber">Carregando...</span>
+          <span class="funcionario-financeiro-valor-label">Pós taxas</span>
+          <span class="funcionario-financeiro-valor-receber">…</span>
         </div>
       </div>`;
     card.querySelector(".cliente-inicial").textContent = (funcionario.nome[0] || "").toUpperCase();

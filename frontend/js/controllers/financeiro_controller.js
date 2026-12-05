@@ -16,102 +16,63 @@ const meses = [
   "Dezembro",
 ];
 
-const ANOS_PARA_TRAS = 4;
-
 const hoje = new Date();
 let mesSelecionado = hoje.getMonth() + 1;
 let anoSelecionado = hoje.getFullYear();
 
 export function iniciarFinanceiro() {
-  const dropdownMes = document.querySelector(".financeiro-filtro-mes");
-  const dropdownAno = document.querySelector(".financeiro-filtro-ano");
   const btnAtualizar = document.querySelector(".btn-atualizar-financeiro");
+  const anterior = document.querySelector(".mes-anterior");
+  const seguinte = document.querySelector(".mes-seguinte");
 
-  if (dropdownMes) {
-    configurarDropdown(dropdownMes, ".financeiro-mes-nome", ".financeiro-opcoes-mes", opcoesMes(), mesSelecionado, (valor) => {
-      mesSelecionado = valor;
-      buscarValores(btnAtualizar);
-    });
-  }
+  if (anterior) anterior.addEventListener("click", () => mudarMes(-1, btnAtualizar));
+  if (seguinte) seguinte.addEventListener("click", () => mudarMes(1, btnAtualizar));
+  if (btnAtualizar) btnAtualizar.addEventListener("click", () => buscarValores(btnAtualizar));
 
-  if (dropdownAno) {
-    configurarDropdown(dropdownAno, ".financeiro-ano-numero", ".financeiro-opcoes-ano", opcoesAno(), anoSelecionado, (valor) => {
-      anoSelecionado = valor;
-      buscarValores(btnAtualizar);
-    });
-  }
-
-  if (btnAtualizar) {
-    btnAtualizar.addEventListener("click", () => {
-      buscarValores(btnAtualizar);
-    });
-  }
-
+  atualizarTextoMes();
   buscarValores(btnAtualizar);
 }
 
-function opcoesMes() {
-  return meses.map((nome, indice) => ({ valor: indice + 1, texto: nome }));
-}
-
-function opcoesAno() {
-  const opcoes = [];
-  for (let ano = hoje.getFullYear(); ano >= hoje.getFullYear() - ANOS_PARA_TRAS; ano--) {
-    opcoes.push({ valor: ano, texto: String(ano) });
+// "‹ Dezembro 2026 ›"
+function mudarMes(passo, btnAtualizar) {
+  mesSelecionado += passo;
+  if (mesSelecionado < 1) {
+    mesSelecionado = 12;
+    anoSelecionado -= 1;
+  } else if (mesSelecionado > 12) {
+    mesSelecionado = 1;
+    anoSelecionado += 1;
   }
-  return opcoes;
+  atualizarTextoMes();
+  buscarValores(btnAtualizar);
 }
 
-function configurarDropdown(dropdown, seletorRotulo, seletorLista, opcoes, valorSelecionado, aoSelecionar) {
-  const rotulo = dropdown.querySelector(seletorRotulo);
-  const listaOpcoes = dropdown.querySelector(seletorLista);
-  if (!rotulo || !listaOpcoes) return;
-
-  opcoes.forEach((opcao) => {
-    const item = document.createElement("li");
-    item.textContent = opcao.texto;
-    item.dataset.valor = opcao.valor;
-    if (opcao.valor === valorSelecionado) rotulo.textContent = opcao.texto;
-    listaOpcoes.appendChild(item);
-  });
-
-  dropdown.addEventListener("click", (evento) => {
-    evento.stopPropagation();
-    listaOpcoes.classList.toggle("ativo");
-  });
-
-  listaOpcoes.querySelectorAll("li").forEach((item) => {
-    item.addEventListener("click", (evento) => {
-      evento.stopPropagation();
-      rotulo.textContent = item.textContent;
-      listaOpcoes.classList.remove("ativo");
-      aoSelecionar(Number(item.dataset.valor));
-    });
-  });
-
-  document.addEventListener("click", () => {
-    listaOpcoes.classList.remove("ativo");
-  });
+function atualizarTextoMes() {
+  const texto = document.querySelector(".financeiro-mes-texto");
+  if (texto) texto.textContent = `${meses[mesSelecionado - 1]} ${anoSelecionado}`;
 }
 
 async function buscarValores(botaoAtualizar) {
   const cards = document.querySelectorAll(".funcionario-financeiro-card");
-  const elTotal = document.querySelector(".financeiro-total-valor");
+  const totais = {
+    total: document.querySelector(".financeiro-total-valor"),
+    pagar: document.querySelector(".financeiro-total-pagar"),
+    receber: document.querySelector(".financeiro-total-receber"),
+  };
 
   financeiroUi.marcarBotaoCarregando(botaoAtualizar, true);
   cards.forEach((card) => financeiroUi.marcarCarregando(card));
 
-  let total = 0;
+  // Os totais de cima sao a soma das linhas de cada profissional
+  const soma = { total: 0, pagar: 0, receber: 0 };
   let algumaFalha = false;
+  const mes = mesSelecionado;
+  const ano = anoSelecionado;
 
   await Promise.all(
     Array.from(cards).map(async (card) => {
       try {
-        const dados = await financeiroApi.buscarValorFuncionario(
-          card.dataset.id,
-          mesSelecionado,
-          anoSelecionado,
-        );
+        const dados = await financeiroApi.buscarValorFuncionario(card.dataset.id, mes, ano);
 
         if (dados && dados.sucesso) {
           const valores = {
@@ -119,7 +80,9 @@ async function buscarValores(botaoAtualizar) {
             valorPagar: Number(dados.valorPagar) || 0,
             valorReceber: Number(dados.valorReceber) || 0,
           };
-          total += valores.valorTotal;
+          soma.total += valores.valorTotal;
+          soma.pagar += valores.valorPagar;
+          soma.receber += valores.valorReceber;
           financeiroUi.mostrarValor(card, valores);
         } else {
           algumaFalha = true;
@@ -133,11 +96,16 @@ async function buscarValores(botaoAtualizar) {
     }),
   );
 
-  if (algumaFalha) {
-    financeiroUi.limparTotal(elTotal);
-  } else {
-    financeiroUi.atualizarTotal(elTotal, total);
-  }
+  // Se o usuario ja trocou de mes, ignora este resultado (a busca nova cuida da tela)
+  if (mes !== mesSelecionado || ano !== anoSelecionado) return;
 
   financeiroUi.marcarBotaoCarregando(botaoAtualizar, false);
+
+  if (algumaFalha) {
+    Object.values(totais).forEach((el) => financeiroUi.limparTotal(el));
+  } else {
+    financeiroUi.atualizarTotal(totais.total, soma.total);
+    financeiroUi.atualizarTotal(totais.pagar, soma.pagar);
+    financeiroUi.atualizarTotal(totais.receber, soma.receber);
+  }
 }

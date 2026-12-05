@@ -76,13 +76,6 @@
     height: auto;
   }
 
-  #home .main-bg,
-  #clientes-page .main-bg,
-  #anamnese-page .main-bg,
-  #financeiro-page .main-bg {
-    padding: 80px 16px 40px;
-  }
-
   .header-bg {
     grid-column: unset;
     width: auto;

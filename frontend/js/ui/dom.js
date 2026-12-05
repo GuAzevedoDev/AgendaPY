@@ -26,7 +26,7 @@ export let btnPesquisaCliente = document.querySelector(".search-btn");
 
 export let nomeCliente = document.querySelector(".cliente-detalhes-header h2");
 export let numeroCliente = document.querySelector(
-  ".cliente-detalhes-header span",
+  ".cliente-detalhes-nome span",
 );
 export let metricaTotalAgendamentos =
   document.querySelectorAll(".metrica-valor")[0];

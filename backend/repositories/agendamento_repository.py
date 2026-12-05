@@ -1,6 +1,36 @@
 from models import db,Agendamentos,ServicosAgendamentos
 
 class AgendamentoRepository:
+  def buscar_por_id(self,agendamento_id:int) -> "Agendamentos | None":
+    return Agendamentos.buscar_por_id(agendamento_id)
+
+  def atualizar(self,agendamento:Agendamentos,campos:dict) -> list:
+    #Confere campo a campo com o que esta no banco e so grava o que mudou.
+    #"servicos_ids" troca os servicos vinculados (so se a lista mudou).
+    #Faz um commit so, no final, e devolve os nomes dos campos alterados.
+    campos = dict(campos)
+    servicos_ids = campos.pop("servicos_ids", None)
+    alterados = []
+
+    for campo, valor in campos.items():
+      if getattr(agendamento, campo) != valor:
+        setattr(agendamento, campo, valor)
+        alterados.append(campo)
+
+    if servicos_ids is not None:
+      atuais = sorted(vinculo.servico_id for vinculo in agendamento.servicos_agendamentos)
+      if atuais != sorted(servicos_ids):
+        for vinculo in list(agendamento.servicos_agendamentos):
+          db.session.delete(vinculo)
+        for servico_id in servicos_ids:
+          db.session.add(ServicosAgendamentos(agendamento_id = agendamento.id,servico_id = servico_id))
+        alterados.append("servicos")
+
+    if alterados:
+      db.session.commit()
+
+    return alterados
+
   def buscar_por_horario(self,funcionario_id:int,data,hora) -> "Agendamentos | None":
     return Agendamentos.query.filter_by(funcionario_id = funcionario_id , data = data , horario = hora).first()
 

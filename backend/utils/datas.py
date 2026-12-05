@@ -6,7 +6,7 @@ def gerar_horarios() -> list:
   #Inicio a lista horarios
   horarios = []
 
-  horaI:int = 7
+  horaI:int = 6
   horaF:int = 23
 
   #Inicio no horarioI e finalizo na horaF, de 15 em 15 minutos

@@ -1,0 +1,227 @@
+/* ══════════════════════════════════════════════════════════════
+   MODAIS "REGISTRAR PAGAMENTO" E "PAGAMENTO" (detalhes)
+══════════════════════════════════════════════════════════════ */
+
+.modal-valor,
+.modal-detalhes {
+  width: 440px;
+  height: fit-content;
+  max-height: 92vh;
+  gap: 20px;
+  color: #2b2422;
+}
+
+.modal-valor .header-modal,
+.modal-detalhes .header-modal {
+  align-items: flex-start;
+}
+
+.modal-valor .header-modal h1,
+.modal-detalhes .header-modal h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.modal-valor .main-modal,
+.modal-detalhes .main-modal {
+  overflow-y: auto;
+}
+
+/* Atalhos para editar o agendamento */
+.link-editar {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cor-p1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-editar:hover {
+  color: #8f5540;
+}
+
+.btn-secundario {
+  height: 46px;
+  border: 1px solid #ecd6cc;
+  border-radius: 12px;
+  background: var(--cor-1);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cor-p1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secundario:hover {
+  background: var(--cor-p2);
+}
+
+/* Registrar pagamento */
+.modal-valor form ul {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.modal-valor form h2 {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.campo-valor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #e9dfd9;
+  border-radius: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.campo-valor:focus-within {
+  border-color: var(--cor-p1);
+  box-shadow: 0 0 0 4px rgba(188, 122, 97, 0.14);
+}
+
+.campo-valor span {
+  font-size: 0.9rem;
+  color: #8a807c;
+}
+
+.modal-valor .main-modal form li .campo-valor input {
+  height: 100%;
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+  box-shadow: none;
+}
+
+.formas-radio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.formas-radio label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid #e9dfd9;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.formas-radio label:hover {
+  border-color: var(--cor-p1);
+}
+
+.formas-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.formas-radio label:has(input:checked) {
+  border-color: var(--cor-p1);
+  background: var(--cor-p1);
+  color: var(--cor-1);
+}
+
+.formas-radio label:has(input:focus-visible) {
+  outline: 2px solid var(--cor-p1);
+  outline-offset: 2px;
+}
+
+.modal-valor .footer-modal,
+.modal-detalhes .footer-modal {
+  gap: 10px;
+}
+
+.modal-valor .footer-modal .btn {
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px rgba(188, 122, 97, 0.3);
+}
+
+.modal-valor .footer-modal .btn:hover {
+  border: none;
+  background: #a9674f;
+  color: var(--cor-1);
+}
+
+/* Detalhes do pagamento */
+.detalhes-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #faf5f1;
+  text-align: center;
+}
+
+.detalhes-valor span {
+  font-size: 0.8rem;
+  color: #8a807c;
+}
+
+.detalhes-valor strong {
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--cor-p1);
+}
+
+.detalhes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detalhes-lista > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f5ede8;
+}
+
+.detalhes-lista > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detalhes-lista dt {
+  font-size: 0.85rem;
+  color: #8a807c;
+}
+
+.detalhes-lista dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

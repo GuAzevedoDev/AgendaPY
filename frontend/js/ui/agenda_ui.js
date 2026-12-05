@@ -1,132 +1,13 @@
 import { escapeHtml } from "../utils/html.js";
 
-export function mostrar_agenda_horarios(dados, agendaDiv, dataDiaAtivo) {
-  dados.forEach((horario) => {
-    switch (horario.status) {
-      case "Livre":
-        criar_card_livre(horario, agendaDiv, dataDiaAtivo);
-        break;
-      case "ocupado":
-        criar_card_ocupado(horario, agendaDiv, dataDiaAtivo);
-        break;
-      case "confirmado":
-        criar_card_concluido(horario, agendaDiv, dataDiaAtivo);
-        break;
-    }
-  });
-}
+// Quantos horarios livres aparecem em cada faixa antes do "+N"
+const LIVRES_VISIVEIS = 6;
 
-function horarioJaPassou(dataDiaAtivo, horaTexto) {
-  const [dia, mes, ano] = dataDiaAtivo.split("/").map(Number);
-  const [hora, minuto] = horaTexto.split(":").map(Number);
-  const dataHorario = new Date(ano, mes - 1, dia, hora, minuto);
-  return dataHorario < new Date();
-}
+const ICONE_OBSERVACAO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 9H15"/><path d="M9 13H15"/><path d="M9 17H12"/></svg>`;
 
-function criar_card_livre(horario, agendaDiv, dataDiaAtivo) {
-  const agenda = {
-    status: horario.status,
-    horario: horario.hora,
-    dia: horario.dia,
-  };
+const ICONE_MAIS = `<svg width="4" height="14" viewBox="0 0 4 13" fill="currentColor" aria-hidden="true"><circle cx="1.7" cy="1.4" r="1.4"/><circle cx="1.7" cy="6.4" r="1.4"/><circle cx="1.7" cy="11.3" r="1.4"/></svg>`;
 
-    agendaDiv.innerHTML += `<div class="horarioTudo">
-      <div class="horario" data-hora="${agenda.horario}" data-status = "${agenda.status}" data-data = "${dataDiaAtivo}">${agenda.horario}</div>
-      <div class="status" >
-        <span>Horário livre</span>
-        <button class ="botaoAgenda" data-hora="${agenda.horario}" data-status = "${agenda.status}" data-data = "${dataDiaAtivo}">+</button>
-      </div>
-    </div>`;
-  
-}
-
-function criar_card_ocupado(horario, agendaDiv, dataDiaAtivo) {
-  const agenda = {
-    concluido: horario.status,
-    status: horario.status,
-    horario: horario.hora,
-    servico: horario.servico,
-    cliente: horario.cliente,
-    profissional: horario.profissional,
-    observacao: horario.observacao,
-  };
-  let observacaoOpcao = "";
-  let observacaoIcone = "";
-  let observacaoClass = "";
-  if (agenda.observacao) {
-    observacaoOpcao = '<li class="opcao-observacao">Ver observações</li>';
-    observacaoIcone =
-      '<div class = "observacao-icon"><svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 3V5M12 3V5M15 3V5M13 9H9M15 13H9M8.2 21H15.8C16.9201 21 17.4802 21 17.908 20.782C18.2843 20.5903 18.5903 20.2843 18.782 19.908C19 19.4802 19 18.9201 19 17.8V7.2C19 6.0799 19 5.51984 18.782 5.09202C18.5903 4.71569 18.2843 4.40973 17.908 4.21799C17.4802 4 16.9201 4 15.8 4H8.2C7.0799 4 6.51984 4 6.09202 4.21799C5.71569 4.40973 5.40973 4.71569 5.21799 5.09202C5 5.51984 5 6.07989 5 7.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.07989 21 8.2 21Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg></div>';
-    observacaoClass = "observacao";
-  }
-  agendaDiv.innerHTML += `<div class="horarioTudo ${agenda.status}" data-data="${dataDiaAtivo}" data-hora="${agenda.horario}" data-observacao="${escapeHtml(agenda.observacao)}">
-        <div class="horario" data-hora="${agenda.horario}" data-status = "${agenda.status}">${agenda.horario}</div>
-          <div class="status ${observacaoClass}">
-            <div class="cliente" data-hora="${agenda.horario}" data-status = "${agenda.status}">${escapeHtml(agenda.cliente)}</div>
-            <div class="servico" data-hora="${agenda.horario}" data-status = "${agenda.status}">${escapeHtml(agenda.servico)}</div>
-            ${observacaoIcone}
-            <div class="detalhes">
-            <svg width="4" height="13" viewBox="0 0 4 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1.66667 9.91667C2.58717 9.91667 3.33333 10.5509 3.33333 11.3333C3.33333 12.1157 2.58717 12.75 1.66667 12.75C0.746167 12.75 0 12.1157 0 11.3333C0 10.5509 0.746167 9.91667 1.66667 9.91667Z" />
-<path d="M1.66667 4.95832C2.58717 4.95832 3.33333 5.59256 3.33333 6.37499C3.33333 7.15741 2.58717 7.79166 1.66667 7.79166C0.746167 7.79166 0 7.15741 0 6.37499C0 5.59256 0.746167 4.95832 1.66667 4.95832Z" />
-<path d="M1.66667 1.00136e-05C2.58717 1.00136e-05 3.33333 0.634252 3.33333 1.41668C3.33333 2.1991 2.58717 2.83334 1.66667 2.83334C0.746167 2.83334 0 2.1991 0 1.41668C0 0.634252 0.746167 1.00136e-05 1.66667 1.00136e-05Z"/>
-</svg>
-            <!-- Menu de opções adicionado dentro do botão de detalhes -->
-            <ul class="detalhes-menu">
-              <li class="opcao-pagamento">Adicionar forma de pagamento</li>
-              ${observacaoOpcao}
-              <li class="opcao-excluir">Excluir horário</li>
-            </ul>
-</div>
-
-          </div>  
-        </div>`;
-}
-
-function criar_card_concluido(horario, agendaDiv, dataDiaAtivo) {
-  const agenda = {
-    concluido: horario.status,
-    valorPago: horario.valorPago,
-    formaPagamento: horario.formaPagamento,
-    status: horario.status,
-    horario: horario.hora,
-    servico: horario.servico,
-    cliente: horario.cliente,
-    profissional: horario.profissional,
-    observacao: horario.observacao,
-  };
-  let observacaoOpcao = "";
-  let observacaoIcone = "";
-  let observacaoClass = "";
-  if (agenda.observacao) {
-    observacaoOpcao = '<li class="opcao-observacao">Ver observações</li>';
-    observacaoIcone =
-      '<div class = "observacao-icon"><svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 3V5M12 3V5M15 3V5M13 9H9M15 13H9M8.2 21H15.8C16.9201 21 17.4802 21 17.908 20.782C18.2843 20.5903 18.5903 20.2843 18.782 19.908C19 19.4802 19 18.9201 19 17.8V7.2C19 6.0799 19 5.51984 18.782 5.09202C18.5903 4.71569 18.2843 4.40973 17.908 4.21799C17.4802 4 16.9201 4 15.8 4H8.2C7.0799 4 6.51984 4 6.09202 4.21799C5.71569 4.40973 5.40973 4.71569 5.21799 5.09202C5 5.51984 5 6.07989 5 7.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.07989 21 8.2 21Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg></div>';
-    observacaoClass = "observacao";
-  }
-  agendaDiv.innerHTML += `<div class="horarioTudo ${agenda.status} ativoPag" data-data="${dataDiaAtivo}" data-hora="${agenda.horario}" data-valorPago="${agenda.valorPago}" data-formaPag="${agenda.formaPagamento}" data-nomeCliente="${escapeHtml(agenda.cliente)}" data-servico="${escapeHtml(agenda.servico)}" data-observacao="${escapeHtml(agenda.observacao)}">
-        <div class="horario" data-hora="${agenda.horario}" data-status = "${agenda.status}">${agenda.horario}</div>
-          <div class="status ${observacaoClass}">
-            <div class="cliente" data-hora="${agenda.horario}" data-status = "${agenda.status}">${escapeHtml(agenda.cliente)}</div>
-            <div class="servico" data-hora="${agenda.horario}" data-status = "${agenda.status}">${escapeHtml(agenda.servico)}</div>
-            ${observacaoIcone}
-            <div class="detalhes">
-            <svg width="4" height="13" viewBox="0 0 4 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1.66667 9.91667C2.58717 9.91667 3.33333 10.5509 3.33333 11.3333C3.33333 12.1157 2.58717 12.75 1.66667 12.75C0.746167 12.75 0 12.1157 0 11.3333C0 10.5509 0.746167 9.91667 1.66667 9.91667Z"/>
-<path d="M1.66667 4.95832C2.58717 4.95832 3.33333 5.59256 3.33333 6.37499C3.33333 7.15741 2.58717 7.79166 1.66667 7.79166C0.746167 7.79166 0 7.15741 0 6.37499C0 5.59256 0.746167 4.95832 1.66667 4.95832Z"/>
-<path d="M1.66667 1.00136e-05C2.58717 1.00136e-05 3.33333 0.634252 3.33333 1.41668C3.33333 2.1991 2.58717 2.83334 1.66667 2.83334C0.746167 2.83334 0 2.1991 0 1.41668C0 0.634252 0.746167 1.00136e-05 1.66667 1.00136e-05Z"/>
-</svg>
-            <!-- Menu de opções adicionado dentro do botão de detalhes -->
-            <ul class="detalhes-menu">
-              <li class="opcao-pagamento">Adicionar forma de pagamento</li>
-              ${observacaoOpcao}
-              <li class="opcao-excluir">Excluir horário</li>
-            </ul>
-</div>
-
-          </div>
-        </div>`;
-}
+const FORMAS_PAGAMENTO = { pix: "Pix", debito: "Débito", credito: "Crédito", dinheiro: "Dinheiro" };
 
 export function obterPeriodo(horario) {
   const hora = parseInt(horario.split(":")[0], 10);
@@ -139,25 +20,169 @@ export function obterPeriodo(horario) {
   }
 }
 
-export function filtrarAgenda(filtroAtivo) {
-  const horarios = document.querySelectorAll(".horarioTudo");
-  horarios.forEach((bloco) => {
-    const elementoHora = bloco.querySelector(".horario");
-    if (!elementoHora) return;
-    const horaTexto =
-      elementoHora.dataset.hora || elementoHora.textContent.trim();
-    const periodo = obterPeriodo(horaTexto);
-    if (filtroAtivo === "tudo" || periodo === filtroAtivo) {
-      bloco.style.display = "";
+// Monta a lista do dia: cards dos agendamentos e, entre eles, faixas com os horarios livres
+export function mostrar_agenda_horarios(dados, agendaDiv, dataDiaAtivo) {
+  const linhas = [];
+  let livres = [];
+
+  const fecharFaixaLivre = () => {
+    if (livres.length) linhas.push(faixaLivre(livres, dataDiaAtivo));
+    livres = [];
+  };
+
+  dados.forEach((horario) => {
+    if (horario.status === "Livre") {
+      // Uma faixa livre nao atravessa periodos (manha/tarde/noite), para o filtro funcionar
+      if (livres.length && obterPeriodo(livres[0].hora) !== obterPeriodo(horario.hora)) {
+        fecharFaixaLivre();
+      }
+      livres.push(horario);
     } else {
-      bloco.style.display = "none";
+      fecharFaixaLivre();
+      linhas.push(cardAgendamento(horario, dataDiaAtivo));
     }
+  });
+  fecharFaixaLivre();
+
+  agendaDiv.innerHTML = linhas.join("");
+  inserirLinhaAgora(agendaDiv, dataDiaAtivo);
+}
+
+function faixaLivre(livres, dataDiaAtivo) {
+  const primeira = livres[0].hora;
+  const botoes = livres
+    .map((horario, indice) => {
+      const extra = indice >= LIVRES_VISIVEIS ? " slot-extra" : "";
+      return `<button type="button" class="botaoAgenda slot-livre${extra}" data-hora="${horario.hora}" data-data="${dataDiaAtivo}" aria-label="Agendar às ${horario.hora}">${horario.hora}</button>`;
+    })
+    .join("");
+  const restantes = livres.length - LIVRES_VISIVEIS;
+  const verMais = restantes > 0
+    ? `<button type="button" class="ver-mais-livres">+${restantes}</button>`
+    : "";
+
+  return `<div class="horarioTudo livre-grupo" data-periodo="${obterPeriodo(primeira)}">
+    <div class="horario" data-hora="${primeira}" data-status="Livre">Livre</div>
+    <div class="livres">${botoes}${verMais}</div>
+  </div>`;
+}
+
+function cardAgendamento(horario, dataDiaAtivo) {
+  const pago = horario.status === "confirmado";
+  const servicos = Array.isArray(horario.servico) ? horario.servico : [horario.servico].filter(Boolean);
+  const formaPagamento = FORMAS_PAGAMENTO[horario.formaPagamento] || horario.formaPagamento || "";
+
+  const tag = pago
+    ? `<span class="tag-status pago">Pago · ${formatarValor(horario.valorPago)}</span>`
+    : `<span class="tag-status receber">A receber</span>`;
+
+  const info = [horario.numeroCliente, pago ? formaPagamento : ""].filter(Boolean).map(escapeHtml).join(" · ");
+
+  const chips = servicos.map((s) => `<span class="chip-servico">${escapeHtml(s)}</span>`).join("");
+
+  const observacao = horario.observacao
+    ? `<p class="card-observacao">${ICONE_OBSERVACAO}<span>${escapeHtml(horario.observacao)}</span></p>`
+    : "";
+  const opcaoObservacao = horario.observacao ? '<li class="opcao-observacao">Ver observações</li>' : "";
+
+  const registrar = pago
+    ? ""
+    : `<button type="button" class="btn-registrar-pag">Registrar pagamento</button><button type="button" class="btn-editar-card">Editar</button>`;
+
+  const classes = `horarioTudo ${horario.status}${pago ? " ativoPag" : ""}`;
+  const dadosPagamento = pago
+    ? ` data-valorPago="${escapeHtml(horario.valorPago)}" data-formaPag="${escapeHtml(horario.formaPagamento)}"`
+    : "";
+
+  return `<div class="${classes}" data-id="${escapeHtml(horario.id)}" data-numero="${escapeHtml(horario.numeroCliente)}" data-servicos="${escapeHtml(JSON.stringify(servicos))}" data-periodo="${obterPeriodo(horario.hora)}" data-data="${dataDiaAtivo}" data-hora="${horario.hora}"${dadosPagamento} data-nomeCliente="${escapeHtml(horario.cliente)}" data-servico="${escapeHtml(servicos.join(", "))}" data-observacao="${escapeHtml(horario.observacao)}">
+    <div class="horario" data-hora="${horario.hora}" data-status="${horario.status}">${horario.hora}</div>
+    <div class="status card-agendamento">
+      <div class="card-topo">
+        <p class="cliente">${escapeHtml(horario.cliente)}</p>
+        <div class="card-topo-direita">
+          ${tag}
+          <div class="detalhes" role="button" tabindex="0" aria-label="Mais opções">
+            ${ICONE_MAIS}
+            <ul class="detalhes-menu">
+              <li class="opcao-editar">Editar agendamento</li>
+              <li class="opcao-pagamento">${pago ? "Ver pagamento" : "Registrar pagamento"}</li>
+              ${opcaoObservacao}
+              <li class="opcao-excluir">Excluir horário</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      ${info ? `<p class="card-info">${info}</p>` : ""}
+      <div class="card-servicos">${chips}</div>
+      ${observacao}
+      ${registrar ? `<div class="card-acoes">${registrar}</div>` : ""}
+    </div>
+  </div>`;
+}
+
+function formatarValor(valor) {
+  const numero = Number(valor) || 0;
+  return numero.toLocaleString("pt-br", { style: "currency", currency: "BRL" });
+}
+
+// Linha "agora" entre os horarios, so quando o dia aberto e hoje
+function inserirLinhaAgora(agendaDiv, dataDiaAtivo) {
+  const agora = new Date();
+  const [dia, mes, ano] = dataDiaAtivo.split("/").map(Number);
+  if (dia !== agora.getDate() || mes !== agora.getMonth() + 1 || ano !== agora.getFullYear()) return;
+
+  const horaAgora = `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
+  const linha = document.createElement("div");
+  linha.className = "linha-agora";
+  linha.dataset.periodo = obterPeriodo(horaAgora);
+  linha.innerHTML = `<span>agora · ${horaAgora}</span>`;
+
+  const proxima = [...agendaDiv.querySelectorAll(".horarioTudo")].find((linhaHorario) => {
+    const slots = linhaHorario.querySelectorAll(".slot-livre");
+    const hora = slots.length ? slots[slots.length - 1].dataset.hora : linhaHorario.dataset.hora;
+    return hora > horaAgora;
+  });
+
+  if (proxima) {
+    // Se o "agora" cai no meio de uma faixa livre, a linha fica logo depois dela
+    const primeiraHora = proxima.classList.contains("livre-grupo")
+      ? proxima.querySelector(".slot-livre").dataset.hora
+      : proxima.dataset.hora;
+    if (primeiraHora <= horaAgora) proxima.after(linha);
+    else proxima.before(linha);
+  }
+}
+
+// Resumo do dia no cabecalho: total, pagos e a receber
+export function atualizarResumo(dados, elementoResumo) {
+  if (!elementoResumo) return;
+  const agendados = dados.filter((h) => h.status !== "Livre");
+  const pagos = agendados.filter((h) => h.status === "confirmado").length;
+  const receber = agendados.length - pagos;
+
+  if (!agendados.length) {
+    elementoResumo.innerHTML = `<span class="resumo-item">Nenhum agendamento</span>`;
+    return;
+  }
+
+  const plural = agendados.length === 1 ? "agendamento" : "agendamentos";
+  elementoResumo.innerHTML = `
+    <span class="resumo-item">${agendados.length} ${plural}</span>
+    ${pagos ? `<span class="resumo-item pago">${pagos} pago${pagos > 1 ? "s" : ""}</span>` : ""}
+    ${receber ? `<span class="resumo-item receber">${receber} a receber</span>` : ""}`;
+}
+
+export function filtrarAgenda(filtroAtivo) {
+  document.querySelectorAll(".agenda-horarios [data-periodo]").forEach((linha) => {
+    const visivel = filtroAtivo === "tudo" || linha.dataset.periodo === filtroAtivo;
+    linha.style.display = visivel ? "" : "none";
   });
 }
 
 export function atualizarTituloAgenda(nomeFuncionario) {
   const agendaTitulo = document.querySelector(".agenda-titulo");
   if (agendaTitulo) {
-    agendaTitulo.textContent = `Agenda de ${nomeFuncionario}`;
+    const nome = String(nomeFuncionario || "");
+    agendaTitulo.textContent = `Agenda de ${nome.charAt(0).toUpperCase()}${nome.slice(1)}`;
   }
 }

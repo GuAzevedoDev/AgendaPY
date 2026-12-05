@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
   <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,38 +80,48 @@
   <div class="main">
     <div class="header-main">
       <div class="mostra">
-        <h2 class="cor-2 titulo">Financeiro</h2>
+        <h2 class="titulo-pagina">Financeiro</h2>
+        <span class="subtitulo-pagina">Faturamento e repasses do mês</span>
       </div>
       <div class="financeiro-acoes">
-        <div class="drop-down-filtro financeiro-filtro-mes">
-          <span class="financeiro-mes-nome">--</span>
-          <svg width="20" height="20" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.4012 9.24534L13.0391 16.5446L5.74036 9.18242C5.53834 8.97832 5.20892 8.97728 5.00508 9.1793C4.80124 9.38132 4.79994 9.71074 5.00196 9.91432L12.5924 17.5708C12.6873 17.6665 12.8095 17.7172 12.9335 17.7239C12.9697 17.726 13.0058 17.7237 13.0414 17.7185C13.0555 17.7206 13.069 17.7239 13.083 17.7242C13.2245 17.7317 13.3688 17.6821 13.4769 17.5744L21.1331 9.98348C21.3372 9.78146 21.3385 9.4523 21.1363 9.2482C20.934 9.0441 20.6048 9.04306 20.4012 9.24534Z" />
-          </svg>
-          <ul class="opcoes-filtro financeiro-opcoes-mes"></ul>
+        <div class="navegar-mes">
+          <button type="button" class="mes-anterior" aria-label="Mês anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6L9 12L15 18"/></svg>
+          </button>
+          <span class="financeiro-mes-texto" aria-live="polite"></span>
+          <button type="button" class="mes-seguinte" aria-label="Próximo mês">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg>
+          </button>
         </div>
-        <div class="drop-down-filtro financeiro-filtro-ano">
-          <span class="financeiro-ano-numero">--</span>
-          <svg width="20" height="20" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.4012 9.24534L13.0391 16.5446L5.74036 9.18242C5.53834 8.97832 5.20892 8.97728 5.00508 9.1793C4.80124 9.38132 4.79994 9.71074 5.00196 9.91432L12.5924 17.5708C12.6873 17.6665 12.8095 17.7172 12.9335 17.7239C12.9697 17.726 13.0058 17.7237 13.0414 17.7185C13.0555 17.7206 13.069 17.7239 13.083 17.7242C13.2245 17.7317 13.3688 17.6821 13.4769 17.5744L21.1331 9.98348C21.3372 9.78146 21.3385 9.4523 21.1363 9.2482C20.934 9.0441 20.6048 9.04306 20.4012 9.24534Z" />
-          </svg>
-          <ul class="opcoes-filtro financeiro-opcoes-ano"></ul>
-        </div>
-        <button type="button" class="btn btn-atualizar-financeiro">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Atualizar</span>
+        <button type="button" class="btn-atualizar-financeiro" aria-label="Atualizar valores" title="Atualizar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 18 17"/><path d="M20 5V11H14"/></svg>
         </button>
       </div>
     </div>
 
-    <div class="financeiro-resumo">
-      <span class="cor-3 financeiro-resumo-label">Total faturado no mês</span>
-      <span class="cor-p1 financeiro-total-valor">--</span>
+    <div class="financeiro-totais">
+      <div class="financeiro-total destaque">
+        <span>Faturado no mês</span>
+        <strong class="financeiro-total-valor">--</strong>
+      </div>
+      <div class="financeiro-total">
+        <span>A repassar</span>
+        <strong class="financeiro-total-pagar">--</strong>
+      </div>
+      <div class="financeiro-total">
+        <span>Fica com o estúdio</span>
+        <strong class="financeiro-total-receber positivo">--</strong>
+      </div>
     </div>
 
-    <div class="financeiro-grid">
+    <div class="financeiro-tabela">
+      <div class="financeiro-cabecalho" aria-hidden="true">
+        <span>Profissional</span>
+        <span>Faturado</span>
+        <span>A repassar</span>
+        <span>Pós taxas</span>
+      </div>
+      <div class="financeiro-grid"></div>
     </div>
   </div>
 </main>

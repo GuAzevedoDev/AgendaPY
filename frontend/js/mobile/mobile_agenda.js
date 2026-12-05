@@ -46,25 +46,4 @@ export function iniciarAgendaMobile() {
     });
   }
 
-  configurarToggleDisponiveis();
-}
-
-function configurarToggleDisponiveis() {
-  const botao = document.querySelector(".btn-ver-disponiveis");
-  const listaAgenda = dom.agendaDiv;
-  if (!botao || !listaAgenda) return;
-
-  botao.addEventListener("click", () => {
-    const expandido = listaAgenda.classList.toggle("expandido");
-    botao.textContent = expandido
-      ? "Ver só agendados"
-      : "Ver horários disponíveis";
-  });
-
-  // A cada troca de dia a agenda e re-renderizada; volta ao estado compacto por padrao
-  const observer = new MutationObserver(() => {
-    listaAgenda.classList.remove("expandido");
-    botao.textContent = "Ver horários disponíveis";
-  });
-  observer.observe(listaAgenda, { childList: true });
 }

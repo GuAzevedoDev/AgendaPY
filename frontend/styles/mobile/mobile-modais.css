@@ -33,14 +33,40 @@
     padding-bottom: 12px;
   }
 
-  .modal-agendamento .main-modal form > ol > li,
   .modal-detalhes .main-modal {
     grid-template-columns: 1fr;
   }
 
-  .modal-agendamento .main-modal form > ol > li:nth-child(2) input,
-  .modal-agendamento .main-modal form > ol > li:not(:first-child) {
-    grid-column: 1;
+  /* Novo agendamento: painel de baixo, campos com mais respiro */
+  :is(.modal-agendamento, .modal-editar) {
+    height: 92vh;
+    gap: 18px;
+  }
+
+  :is(.modal-agendamento, .modal-editar) form > ol {
+    gap: 24px;
+  }
+
+  .cliente-busca {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-horarios {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .slot-modal {
+    padding: 12px 0;
+  }
+
+  .campo-horario-topo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navegar-dia {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .main-modal form li input,

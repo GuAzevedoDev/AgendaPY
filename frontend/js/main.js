@@ -1,6 +1,8 @@
 import { abreModal, fechaModal } from "./ui/modal_ui.js";
 import * as calendarioController from "./controllers/calendario_controller.js";
 import * as agendaController from "./controllers/agenda_controller.js";
+import * as novoAgendamentoController from "./controllers/novo_agendamento_controller.js";
+import * as editarAgendamentoController from "./controllers/editar_agendamento_controller.js";
 import * as clienteController from "./controllers/cliente_controller.js";
 import * as servicoController from "./controllers/servico_controller.js";
 import * as funcionarioController from "./controllers/funcionario_controller.js";
@@ -36,6 +38,8 @@ async function iniciarPagina(funcionarioLogado) {
     funcionarioController.iniciarFuncionarios();
     calendarioController.iniciarCalendario();
     agendaController.iniciarAgenda();
+    novoAgendamentoController.iniciarNovoAgendamento();
+    editarAgendamentoController.iniciarEdicaoAgendamento();
     mobileAgenda.iniciarAgendaMobile();
   }
 

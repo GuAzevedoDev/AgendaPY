@@ -1,201 +1,341 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGINA FINANCEIRO
+   Mes com setas, tres totais e uma linha por profissional.
+   No celular cada profissional vira um card.
+══════════════════════════════════════════════════════════════ */
+
 #financeiro-page {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 #financeiro-page .main-bg {
   grid-column: 2;
-  padding: 20px 60px;
-  padding-top: 40px;
+  padding: 40px 48px 32px;
 }
 
 #financeiro-page .main {
   display: flex;
   flex-direction: column;
-}
-
-.financeiro-acoes {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
   gap: 20px;
 }
 
-.financeiro-filtro-mes {
-  min-width: 150px;
-  justify-content: space-between;
+#financeiro-page .header-main {
+  margin-bottom: 4px;
 }
 
-.financeiro-filtro-ano {
-  min-width: 100px;
-  justify-content: space-between;
-}
-
-.financeiro-filtro-mes .financeiro-mes-nome {
-  text-transform: capitalize;
-}
-
-.financeiro-opcoes-mes,
-.financeiro-opcoes-ano {
-  max-height: 260px;
-  overflow-y: auto;
-}
-
-.btn-atualizar-financeiro {
+/* Mes + atualizar */
+.financeiro-acoes {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.navegar-mes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navegar-mes button,
+.btn-atualizar-financeiro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e9dfd9;
+  border-radius: 11px;
+  background: var(--cor-1);
+  color: var(--pg-suave);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.navegar-mes button:hover {
+  border-color: var(--cor-p1);
+  color: var(--cor-p1);
+}
+
+.financeiro-mes-texto {
+  min-width: 150px;
+  padding: 9px 14px;
+  border: 1px solid #e9dfd9;
+  border-radius: 11px;
+  background: var(--cor-1);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pg-texto);
+}
+
+.btn-atualizar-financeiro {
+  border-color: var(--cor-p1);
+  background: var(--cor-p1);
+  color: var(--cor-1);
+}
+
+.btn-atualizar-financeiro:hover {
+  background: #a9674f;
 }
 
 .btn-atualizar-financeiro.carregando svg {
   animation: financeiro-girar 0.8s linear infinite;
 }
 
-.btn-atualizar-financeiro:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
 @keyframes financeiro-girar {
-  from {
-    transform: rotate(0deg);
-  }
   to {
     transform: rotate(360deg);
   }
 }
 
-/* Resumo do total faturado */
-.financeiro-resumo {
+/* Totais */
+.financeiro-totais {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.financeiro-total {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  border: 1px solid #fee8df;
-  border-radius: 10px;
-  padding: 24px 30px;
-  margin: 30px 0;
-  box-shadow: 0 4px 20px rgba(188, 122, 97, 0.15);
+  gap: 4px;
+  padding: 18px 20px;
   background: var(--cor-1);
-  width: fit-content;
-  min-width: 280px;
+  border: 1px solid var(--pg-borda);
+  border-radius: 18px;
 }
 
-.financeiro-resumo-label {
-  font-size: 0.9rem;
-  font-weight: 500;
+.financeiro-total span {
+  font-size: 0.82rem;
+  color: var(--pg-suave);
 }
 
-.financeiro-total-valor {
-  font-size: var(--titulo);
+.financeiro-total strong {
+  font-size: 1.5rem;
   font-weight: 600;
+  color: var(--pg-texto);
 }
 
-/* Grid de funcionarios */
-.financeiro-grid {
+.financeiro-total strong.positivo {
+  color: var(--pg-ok-texto);
+}
+
+.financeiro-total.destaque {
+  background: var(--cor-p1);
+  border-color: var(--cor-p1);
+  box-shadow: 0 12px 28px rgba(188, 122, 97, 0.28);
+}
+
+.financeiro-total.destaque span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.financeiro-total.destaque strong {
+  color: var(--cor-1);
+}
+
+/* Tabela de profissionais */
+.financeiro-tabela {
+  padding: 6px 22px;
+  background: var(--cor-1);
+  border: 1px solid var(--pg-borda);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(120, 60, 20, 0.06);
+}
+
+.financeiro-cabecalho,
+.funcionario-financeiro-card {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
 }
 
-.financeiro-vazio {
-  grid-column: 1 / -1;
+.financeiro-cabecalho {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1e7e1;
+  font-size: 0.78rem;
+  color: var(--pg-suave);
+}
+
+.financeiro-cabecalho span:not(:first-child) {
+  text-align: right;
 }
 
 .funcionario-financeiro-card {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  border: 1px solid #fee8df;
-  border-radius: 10px;
-  padding: 22px;
-  background: var(--cor-1);
-  box-shadow: 0 2px 10px rgba(188, 122, 97, 0.08);
-  transition: 0.2s;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5ede8;
 }
 
-.funcionario-financeiro-card.carregando {
-  opacity: 0.7;
+.funcionario-financeiro-card:last-child {
+  border-bottom: none;
 }
 
 .funcionario-financeiro-header {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .funcionario-financeiro-info h3 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  margin-bottom: 2px;
+  color: var(--pg-texto);
+  text-transform: capitalize;
 }
 
 .funcionario-financeiro-info span {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--pg-suave);
 }
 
 .funcionario-financeiro-valores {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-top: 1px solid #fee8df;
-  padding-top: 16px;
+  display: contents;
 }
 
 .funcionario-financeiro-valor-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.funcionario-financeiro-valor-label {
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.funcionario-financeiro-valor-total,
-.funcionario-financeiro-valor-pagar,
-.funcionario-financeiro-valor-receber {
-  font-size: 1.05rem;
-  font-weight: 600;
   text-align: right;
 }
 
-.funcionario-financeiro-card.erro .funcionario-financeiro-valor-total,
-.funcionario-financeiro-card.erro .funcionario-financeiro-valor-pagar,
-.funcionario-financeiro-card.erro .funcionario-financeiro-valor-receber {
-  color: #c0392b;
-  font-size: 0.9rem;
+.funcionario-financeiro-valor-label {
+  display: none;
 }
 
-/* Responsividade */
+.funcionario-financeiro-valor-total,
+.funcionario-financeiro-valor-receber {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pg-texto);
+}
+
+.funcionario-financeiro-valor-pagar {
+  font-size: 0.95rem;
+  color: #5f5551;
+}
+
+.funcionario-financeiro-card.carregando .funcionario-financeiro-valores span {
+  color: #c9bfba;
+}
+
+.funcionario-financeiro-card.erro .funcionario-financeiro-valores span:not(.funcionario-financeiro-valor-label) {
+  color: #a8382a;
+}
+
+.financeiro-vazio {
+  padding: 20px 0;
+  font-size: 0.9rem;
+  color: var(--pg-suave);
+}
+
+/* Celular */
 @media (max-width: 900px) {
-  #financeiro-page {
-    grid-template-columns: 1fr;
+  #financeiro-page .header-main .mostra .subtitulo-pagina {
+    display: none;
   }
 
-  #financeiro-page .main-bg {
-    padding: 20px;
-  }
-
-  .header-main {
+  /* Mes e atualizar descem para uma linha propria, na largura toda */
+  #financeiro-page .header-main {
     flex-wrap: wrap;
-    gap: 15px;
   }
 
   .financeiro-acoes {
-    width: 100%;
-    justify-content: space-between;
+    order: 3;
+    flex: 1 1 100%;
+    gap: 6px;
+    margin: 14px 0 0 -56px;
   }
 
-  .financeiro-resumo {
-    width: 100%;
+  .navegar-mes {
+    flex: 1;
+  }
+
+  .financeiro-mes-texto {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .navegar-mes button,
+  .btn-atualizar-financeiro {
+    width: 34px;
+    height: 34px;
+  }
+
+  .financeiro-totais {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .financeiro-total.destaque {
+    grid-column: 1 / -1;
+  }
+
+  .financeiro-total {
+    padding: 14px 16px;
+  }
+
+  .financeiro-total strong {
+    font-size: 1.15rem;
+  }
+
+  .financeiro-tabela {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  .financeiro-cabecalho {
+    display: none;
   }
 
   .financeiro-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .funcionario-financeiro-card,
+  .funcionario-financeiro-card:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+    background: var(--cor-1);
+    border: 1px solid var(--pg-borda);
+    border-radius: 18px;
+  }
+
+  .funcionario-financeiro-valores {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f1e7e1;
+  }
+
+  .funcionario-financeiro-valor-wrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .funcionario-financeiro-valor-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--pg-suave);
+  }
+}
+
+@media (max-width: 900px) {
+  #financeiro-page .main-bg {
+    padding: 16px 16px 40px;
   }
 }

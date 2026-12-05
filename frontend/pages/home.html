@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
   <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +100,7 @@
         </div>
         <span onclick="hoje()" class="hoje" data-dentro="hoje">Hoje</span>
       </div>
-      <button href="" class="btn" onclick="abreModal('agendamento')">+ Novo agendamento</button>
+      <button type="button" class="btn btn-novo-agendamento" onclick="novoAgendamento()" aria-label="Novo agendamento">+ Novo agendamento</button>
     </div>
 
     <div class="main-profissional">
@@ -124,36 +126,29 @@
     <div class="agenda">
       <div class="cabecalho-agenda">
         <div class="cabecalho-agenda-texto">
-          <h2 class="cor-2 texto agenda-titulo">Agenda da Mali</h2>
-          <span class="cor-3 dia-semana"></span>
+          <h2 class="agenda-titulo">Agenda</h2>
+          <span class="dia-semana"></span>
         </div>
-        <div class="drop-down-filtro" data-filtro="tudo">
-          <span>Dia inteiro</span>
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.4012 9.24534L13.0391 16.5446L5.74036 9.18242C5.53834 8.97832 5.20892 8.97728 5.00508 9.1793C4.80124 9.38132 4.79994 9.71074 5.00196 9.91432L12.5924 17.5708C12.6873 17.6665 12.8095 17.7172 12.9335 17.7239C12.9697 17.726 13.0058 17.7237 13.0414 17.7185C13.0555 17.7206 13.069 17.7239 13.083 17.7242C13.2245 17.7317 13.3688 17.6821 13.4769 17.5744L21.1331 9.98348C21.3372 9.78146 21.3385 9.4523 21.1363 9.2482C20.934 9.0441 20.6048 9.04306 20.4012 9.24534Z" />
-          </svg>
-          <ul class="opcoes-filtro">
-            <li data-opcao="tudo">Dia inteiro</li>
-            <li data-opcao="manha">Manhã</li>
-            <li data-opcao="tarde">Tarde</li>
-            <li data-opcao="noite">Noite</li>
-          </ul>
-        </div>
+        <div class="agenda-resumo" aria-live="polite"></div>
       </div>
-      <div class="agenda-horarios">
-        <div class="horarioTudo">
-
-        </div>
+      <div class="filtro-periodo" data-filtro="tudo" role="group" aria-label="Filtrar por período">
+        <button type="button" class="ativo" data-opcao="tudo" aria-pressed="true">Dia inteiro</button>
+        <button type="button" data-opcao="manha" aria-pressed="false">Manhã</button>
+        <button type="button" data-opcao="tarde" aria-pressed="false">Tarde</button>
+        <button type="button" data-opcao="noite" aria-pressed="false">Noite</button>
       </div>
-      <button type="button" class="btn-ver-disponiveis">Ver horários disponíveis</button>
+      <div class="agenda-horarios"></div>
     </div>
   </div>
 </main>
 
 <dialog class="modal-agendamento modal-container">
   <div class="header-modal">
-    <h1 class="texto">Novo agendamento</h1>
-    <button onclick="fechaModal('agendamento')">
+    <div>
+      <h1 class="texto">Novo agendamento</h1>
+      <span class="modal-subtitulo">com <span class="agendando-com"></span></span>
+    </div>
+    <button type="button" onclick="fechaModal('agendamento')" aria-label="Fechar">
       <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
         <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
@@ -164,46 +159,142 @@
   <div class="main-modal">
     <form action="" id="formAgendamento">
       <ol>
-        <li>
-          <h2>1. Selecionar cliente</h2>
-          <input type="text" placeholder="Nome" name="nomeCliente" class="nomeCliente" required>
-          <input type="text" placeholder="Numero" id="numero" name="numeroCliente" class="numeroCliente">
-          <ul class="lista-nomes listas-pesquisa">
-
-          </ul>
+        <li class="campo-cliente">
+          <h2>Cliente</h2>
+          <div class="cliente-busca">
+            <input type="text" placeholder="Nome da cliente" name="nomeCliente" class="nomeCliente" autocomplete="off" required>
+            <input type="text" placeholder="Número" id="numero" name="numeroCliente" class="numeroCliente" inputmode="tel" autocomplete="off">
+            <ul class="lista-nomes listas-pesquisa"></ul>
+          </div>
+          <div class="cliente-selecionada" hidden>
+            <span class="cliente-iniciais"></span>
+            <div>
+              <p class="cliente-nome"></p>
+              <p class="cliente-numero"></p>
+            </div>
+            <button type="button" class="trocar-cliente">Trocar</button>
+          </div>
+          <p class="campo-ajuda">Se a cliente não existir, digite o nome e o número: ela é cadastrada ao agendar.</p>
         </li>
-        <li>
-          <h2>2. Selecionar serviços</h2>
-          <input type="text" placeholder="Selecionar serviço" name="nomeServico" class="servicoCliente">
-          <ul class="lista-servicos listas-pesquisa">
-          </ul>
-          <ul class="servicos-selecionados">
-
-          </ul>
+        <li class="campo-servicos">
+          <h2>Serviços</h2>
+          <div class="servicos-campo">
+            <ul class="servicos-selecionados"></ul>
+            <input type="text" placeholder="Buscar serviço" name="nomeServico" class="servicoCliente" autocomplete="off">
+          </div>
+          <ul class="lista-servicos listas-pesquisa"></ul>
         </li>
-        <li>
-          <h2>3. Escolher data e horario</h2>
-          <input type="text" placeholder="XX/XX/XXXX" id="data" name="dataAgendamento" class="dataCliente" required>
-          <input type="text" placeholder="XX:XX" id="hora" name="horaAgendamento" class="horaCliente" required>
+        <li class="campo-horario">
+          <div class="campo-horario-topo">
+            <h2>Horário</h2>
+            <div class="navegar-dia">
+              <button type="button" class="dia-anterior" aria-label="Dia anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6L9 12L15 18"/></svg>
+              </button>
+              <span class="modal-data-texto"></span>
+              <button type="button" class="dia-seguinte" aria-label="Dia seguinte">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="periodo-modal" role="group" aria-label="Período">
+            <button type="button" data-periodo="manha">Manhã</button>
+            <button type="button" data-periodo="tarde">Tarde</button>
+            <button type="button" data-periodo="noite">Noite</button>
+          </div>
+          <div class="grade-horarios"></div>
+          <input type="hidden" name="dataAgendamento" class="dataCliente">
+          <input type="hidden" name="horaAgendamento" class="horaCliente">
         </li>
-        <li>
-          <h2>4. Observacao</h2>
-          <textarea name="observacaoAgendamento" id="observacao" placeholder="Opcional" class="observacaoAgendamento"></textarea>
+        <li class="campo-observacao">
+          <h2>Observação <span>opcional</span></h2>
+          <textarea name="observacaoAgendamento" id="observacao" placeholder="Ex.: prefere esmalte claro" class="observacaoAgendamento"></textarea>
         </li>
       </ol>
     </form>
-    <span class="aviso-modal"></span>
+    <span class="aviso-modal" role="alert"></span>
   </div>
 
   <div class="footer-modal">
-    <button id="btnAgendar" class="btn" form="formAgendamento">Fazer Agendamento</button>
+    <p class="resumo-agendamento"></p>
+    <button id="btnAgendar" class="btn" form="formAgendamento">Confirmar agendamento</button>
+  </div>
+</dialog>
+
+<dialog class="modal-editar modal-container">
+  <div class="header-modal">
+    <div>
+      <h1 class="texto">Editar agendamento</h1>
+      <span class="modal-subtitulo editar-quando"></span>
+    </div>
+    <button type="button" onclick="fechaModal('editar')" aria-label="Fechar">
+      <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
+        <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="main-modal">
+    <form action="" id="formEditar" novalidate>
+      <ol>
+        <li class="campo-cliente">
+          <h2>Cliente</h2>
+          <div class="cliente-selecionada editar-cliente-atual">
+            <span class="cliente-iniciais"></span>
+            <div>
+              <p class="cliente-nome"></p>
+              <p class="cliente-numero"></p>
+            </div>
+            <button type="button" class="trocar-cliente">Trocar</button>
+          </div>
+          <div class="cliente-busca editar-cliente-busca" hidden>
+            <input type="text" placeholder="Nome da cliente" class="editarNome" autocomplete="off">
+            <input type="text" placeholder="Número" class="editarNumero" inputmode="tel" autocomplete="off">
+            <ul class="lista-editar-nomes listas-pesquisa"></ul>
+          </div>
+          <p class="campo-ajuda editar-ajuda-cliente" hidden>Escolha outra cliente na lista. Se ela não existir, digite o nome e o número: ela é cadastrada ao salvar.</p>
+        </li>
+        <li class="campo-servicos">
+          <h2>Serviços</h2>
+          <div class="servicos-campo">
+            <ul class="servicos-selecionados editar-servicos"></ul>
+            <input type="text" placeholder="Buscar serviço" class="editarServico" autocomplete="off">
+          </div>
+          <ul class="lista-editar-servicos listas-pesquisa"></ul>
+        </li>
+        <li class="campo-pagamento" hidden>
+          <h2>Pagamento</h2>
+          <input type="text" placeholder="Valor" class="editarValor" inputmode="decimal" autocomplete="off">
+          <div class="formas-pagamento" role="group" aria-label="Forma de pagamento">
+            <button type="button" data-forma="pix">Pix</button>
+            <button type="button" data-forma="debito">Débito</button>
+            <button type="button" data-forma="credito">Crédito</button>
+            <button type="button" data-forma="dinheiro">Dinheiro</button>
+          </div>
+        </li>
+        <li class="campo-observacao">
+          <h2>Observação <span>opcional</span></h2>
+          <textarea placeholder="Ex.: prefere esmalte claro" class="observacaoAgendamento editarObservacao"></textarea>
+        </li>
+      </ol>
+    </form>
+    <span class="aviso-modal" role="alert"></span>
+  </div>
+
+  <div class="footer-modal">
+    <button type="button" id="btnSalvarEdicao" class="btn">Salvar alterações</button>
   </div>
 </dialog>
 
 <dialog class="modal-valor modal-container">
   <div class="header-modal">
-    <h1 class="texto">Atualizar pagamento</h1>
-    <button onclick="fechaModal('valor')">
+    <div>
+      <h1 class="texto">Registrar pagamento</h1>
+      <span class="modal-subtitulo pagamento-quem"></span>
+      <button type="button" class="link-editar link-editar-pagamento">Conferir ou editar o agendamento</button>
+    </div>
+    <button type="button" onclick="fechaModal('valor')" aria-label="Fechar">
       <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
         <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
@@ -211,45 +302,41 @@
     </button>
   </div>
   <div class="main-modal">
-    <form action="">
+    <form action="" novalidate>
       <ul>
         <li>
-          <h2>1. Digite o valor</h2>
-          <input type="text" placeholder="Digite o valor" name="valorAgendamento" class="valorAgendamento" required>
+          <h2>Valor</h2>
+          <div class="campo-valor">
+            <span>R$</span>
+            <input type="text" placeholder="0,00" name="valorAgendamento" class="valorAgendamento" inputmode="decimal" autocomplete="off" required>
+          </div>
         </li>
         <li>
-          <h2>2. Selecione a forma de pagamento</h2>
-          <div class="dinheiro-container">
-            <label for="dinheiro">Dinheiro</label>
-            <input type="radio" id="dinheiro" name="formaPag" class="dinheiro">
-          </div>
-          <div class="pix-container">
-            <label for="pix">Pix</label>
-            <input type="radio" id="pix" name="formaPag" class="pix">
-          </div>
-          <div class="debito-container">
-            <label for="debito">Debito</label>
-            <input type="radio" id="debito" name="formaPag" class="debito">
-          </div>
-          <div class="credito-container">
-            <label for="credito">Credito</label>
-            <input type="radio" id="credito" name="formaPag" class="credito">
+          <h2>Forma de pagamento</h2>
+          <div class="formas-pagamento formas-radio">
+            <label class="pix-container"><input type="radio" id="pix" name="formaPag" class="pix"><span>Pix</span></label>
+            <label class="debito-container"><input type="radio" id="debito" name="formaPag" class="debito"><span>Débito</span></label>
+            <label class="credito-container"><input type="radio" id="credito" name="formaPag" class="credito"><span>Crédito</span></label>
+            <label class="dinheiro-container"><input type="radio" id="dinheiro" name="formaPag" class="dinheiro"><span>Dinheiro</span></label>
           </div>
         </li>
       </ul>
     </form>
-    <span class="aviso-modal"></span>
+    <span class="aviso-modal" role="alert"></span>
   </div>
   <div class="footer-modal">
-    <button id="btnAtualizar" class="btn">Atualizar pagamento</button>
+    <button id="btnAtualizar" class="btn">Confirmar pagamento</button>
   </div>
 </dialog>
 
 
 <dialog class="modal-detalhes modal-container">
   <div class="header-modal">
-    <h1 class="texto">Detalhes</h1>
-    <button onclick="document.querySelector('.modal-detalhes').close()" aria-label="Fechar modal">
+    <div>
+      <h1 class="texto">Pagamento</h1>
+      <span class="modal-subtitulo detalhes-cliente"></span>
+    </div>
+    <button type="button" onclick="document.querySelector('.modal-detalhes').close()" aria-label="Fechar">
       <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
         <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
@@ -258,26 +345,20 @@
   </div>
 
   <div class="main-modal">
-    <dl>
-      <dt>Data</dt>
-      <dd class="data-detalhes"></dd>
+    <div class="detalhes-valor">
+      <span>Valor recebido</span>
+      <strong class="valor-detalhes"></strong>
+      <span class="pagamento-detalhes"></span>
+    </div>
+    <dl class="detalhes-lista">
+      <div><dt>Data</dt><dd class="data-detalhes"></dd></div>
+      <div><dt>Horário</dt><dd class="hora-detalhes"></dd></div>
+      <div><dt>Serviços</dt><dd class="servico-detalhes"></dd></div>
     </dl>
-    <dl>
-      <dt>Hora</dt>
-      <dd class="hora-detalhes"></dd>
-    </dl>
-    <dl>
-      <dt>Serviço</dt>
-      <dd class="servico-detalhes"></dd>
-    </dl>
-    <dl>
-      <dt>Forma de pagamento</dt>
-      <dd class="pagamento-detalhes"></dd>
-    </dl>
-    <dl class="full-width">
-      <dt>Valor total</dt>
-      <dd class="valor-detalhes"></dd>
-    </dl>
+  </div>
+
+  <div class="footer-modal">
+    <button type="button" class="btn-secundario link-editar-detalhes">Editar agendamento</button>
   </div>
 </dialog>
 

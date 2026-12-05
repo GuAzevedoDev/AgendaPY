@@ -2,12 +2,21 @@ import * as dom from "../ui/dom.js";
 import * as agendaUI from "../ui/agenda_ui.js";
 import * as agendaApi from "../api/agenda_api.js";
 import { abreModal } from "../ui/modal_ui.js";
+import { abrirNovoAgendamento } from "./novo_agendamento_controller.js";
+import { abrirEdicaoAgendamento } from "./editar_agendamento_controller.js";
 
 let dataPagActive = null;
 let horaPagActive = null;
+// Card aberto no modal de pagamento/detalhes (para o atalho "Editar agendamento")
+let cardAtivo = null;
+
+const DIAS_CURTOS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const FORMAS = { pix: "Pix", debito: "Débito", credito: "Crédito", dinheiro: "Dinheiro" };
 
 export function iniciarAgenda() {
   inicializarFiltro();
+  configurarAtalhosEditar();
   atualizarTituloAgenda();
   configurarGlobalClickCloser();
   configurarFormaPagRadioListener();
@@ -29,26 +38,26 @@ export async function carregarAgendaDoDia(diaData) {
 
 export function renderizaAgendamentos(agenda, diaData) {
   agendaUI.mostrar_agenda_horarios(agenda["mensagem"], dom.agendaDiv, diaData);
+  agendaUI.atualizarResumo(agenda["mensagem"], document.querySelector(".agenda-resumo"));
 
-  const cards = dom.agendaDiv.querySelectorAll(".horarioTudo");
-  cards.forEach((card) => {
-    const status = card.querySelector(".horario").dataset.status;
-
-    if (status === "Livre") {
-      const botao = card.querySelector(".botaoAgenda");
-      if (botao) {
-        botao.addEventListener("click", () => {
-          const inputHora = document.querySelector(".horaCliente");
-          const inputData = document.querySelector(".dataCliente");
-          if (inputHora) inputHora.value = botao.dataset.hora;
-          if (inputData) inputData.value = botao.dataset.data;
-          abreModal("agendamento");
-        });
-      }
-    } else {
-      configurarCardOcupadoOuConcluido(card);
-    }
+  // Horario livre: abre o novo agendamento ja com o dia e a hora
+  dom.agendaDiv.querySelectorAll(".slot-livre").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      abrirNovoAgendamento({ data: botao.dataset.data, hora: botao.dataset.hora });
+    });
   });
+
+  // "+N" mostra o resto dos horarios livres daquela faixa
+  dom.agendaDiv.querySelectorAll(".ver-mais-livres").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      botao.closest(".livre-grupo").classList.add("mostrar-todos");
+      botao.remove();
+    });
+  });
+
+  dom.agendaDiv
+    .querySelectorAll(".horarioTudo.ocupado, .horarioTudo.confirmado")
+    .forEach((card) => configurarCardOcupadoOuConcluido(card));
 
   filtrarAgendaAtiva();
 }
@@ -69,6 +78,16 @@ function configurarCardOcupadoOuConcluido(card) {
       menu.classList.toggle("ativo");
       detalhesBotao.classList.toggle("ativo");
     });
+
+    const opcaoEditar = menu.querySelector(".opcao-editar");
+    if (opcaoEditar) {
+      opcaoEditar.addEventListener("click", (evento) => {
+        evento.stopPropagation();
+        menu.classList.remove("ativo");
+        detalhesBotao.classList.remove("ativo");
+        abrirEdicaoAgendamento(card);
+      });
+    }
 
     const opcaoPagamento = menu.querySelector(".opcao-pagamento");
     if (opcaoPagamento) {
@@ -129,32 +148,94 @@ function configurarCardOcupadoOuConcluido(card) {
     }
   }
 
+  const botaoRegistrar = card.querySelector(".btn-registrar-pag");
+  if (botaoRegistrar) {
+    botaoRegistrar.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      card.click();
+    });
+  }
+
+  // Atalho: editar antes de registrar o pagamento
+  const botaoEditar = card.querySelector(".btn-editar-card");
+  if (botaoEditar) {
+    botaoEditar.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      abrirEdicaoAgendamento(card);
+    });
+  }
+
   card.addEventListener("click", () => {
+    cardAtivo = card;
     if (card.classList.contains("ativoPag")) {
-      const informacoes = {
-        data: card.dataset.data,
-        hora: card.dataset.hora,
-        servicos: card.dataset.servico,
-        valorPago: card.dataset.valorpago,
-        formaPagamento: card.dataset.formapag,
-      };
-
-      document.querySelector(".data-detalhes").innerHTML = informacoes.data;
-      document.querySelector(".hora-detalhes").innerHTML = informacoes.hora;
-      document.querySelector(".servico-detalhes").innerHTML =
-        informacoes.servicos;
-      document.querySelector(".pagamento-detalhes").innerHTML =
-        informacoes.formaPagamento;
-      document.querySelector(".valor-detalhes").innerHTML =
-        informacoes.valorPago;
-
+      preencherDetalhesPagamento(card);
       abreModal("detalhes");
     } else {
       dataPagActive = card.dataset.data;
       horaPagActive = card.dataset.hora;
+      document.querySelector(".pagamento-quem").textContent =
+        `${card.dataset.nomecliente} · ${descreverQuando(card.dataset.data, card.dataset.hora)}`;
+      document.querySelector(".modal-valor .aviso-modal").textContent = "";
       abreModal("valor");
     }
   });
+}
+
+function preencherDetalhesPagamento(card) {
+  const valor = Number(card.dataset.valorpago) || 0;
+  const forma = FORMAS[card.dataset.formapag] || card.dataset.formapag || "";
+
+  document.querySelector(".detalhes-cliente").textContent = card.dataset.nomecliente || "";
+  document.querySelector(".valor-detalhes").textContent = valor.toLocaleString("pt-br", { style: "currency", currency: "BRL" });
+  document.querySelector(".pagamento-detalhes").textContent = forma ? `via ${forma}` : "";
+  document.querySelector(".data-detalhes").textContent = descreverData(card.dataset.data);
+  document.querySelector(".hora-detalhes").textContent = card.dataset.hora;
+
+  const servicos = document.querySelector(".servico-detalhes");
+  servicos.innerHTML = "";
+  let lista = [];
+  try {
+    lista = JSON.parse(card.dataset.servicos || "[]");
+  } catch {
+    lista = [];
+  }
+  lista.forEach((nome) => {
+    const chip = document.createElement("span");
+    chip.className = "chip-servico";
+    chip.textContent = nome;
+    servicos.appendChild(chip);
+  });
+}
+
+// "Conferir ou editar" no pagamento e "Editar agendamento" nos detalhes
+function configurarAtalhosEditar() {
+  const doPagamento = document.querySelector(".link-editar-pagamento");
+  if (doPagamento) {
+    doPagamento.addEventListener("click", () => {
+      document.querySelector(".modal-valor").close();
+      if (cardAtivo) abrirEdicaoAgendamento(cardAtivo);
+    });
+  }
+
+  const dosDetalhes = document.querySelector(".link-editar-detalhes");
+  if (dosDetalhes) {
+    dosDetalhes.addEventListener("click", () => {
+      document.querySelector(".modal-detalhes").close();
+      if (cardAtivo) abrirEdicaoAgendamento(cardAtivo);
+    });
+  }
+}
+
+function descreverData(texto) {
+  const [dia, mes, ano] = String(texto).split("/").map(Number);
+  const data = new Date(ano, mes - 1, dia);
+  return `${DIAS_CURTOS[data.getDay()]}, ${dia} ${MESES_CURTOS[mes - 1]} ${ano}`;
+}
+
+function descreverQuando(texto, hora) {
+  const [dia, mes, ano] = String(texto).split("/").map(Number);
+  const data = new Date(ano, mes - 1, dia);
+  return `${DIAS_CURTOS[data.getDay()]}, ${dia} ${MESES_CURTOS[mes - 1]} · ${hora}`;
 }
 
 function configurarBotaoAtualizarPagamento() {
@@ -166,8 +247,7 @@ function configurarBotaoAtualizarPagamento() {
     const formaPagamento = document.querySelector(
       'input[name="formaPag"]:checked',
     );
-    const avisos = document.querySelectorAll(".aviso-modal");
-    const aviso = avisos[1] || avisos[0];
+    const aviso = document.querySelector(".modal-valor .aviso-modal");
 
     if (!formaPagamento) {
       if (aviso) aviso.innerHTML = "Selecione uma forma de pagamento";
@@ -186,10 +266,11 @@ function configurarBotaoAtualizarPagamento() {
       if (dados["sucesso"] === true) {
         window.location.reload();
       } else {
-        console.log(dados["mensagem"]);
+        if (aviso) aviso.textContent = dados["mensagem"] || "Não foi possível registrar o pagamento";
       }
     } catch (err) {
       console.error("Erro ao atualizar pagamento:", err);
+      if (aviso) aviso.textContent = "Não foi possível registrar o pagamento. Tente novamente.";
     }
   });
 }
@@ -197,9 +278,8 @@ function configurarBotaoAtualizarPagamento() {
 function configurarFormaPagRadioListener() {
   document.querySelectorAll('input[name="formaPag"]').forEach((radio) => {
     radio.addEventListener("change", () => {
-      const avisos = document.querySelectorAll(".aviso-modal");
-      const aviso = avisos[1] || avisos[0];
-      if (aviso) aviso.innerHTML = "";
+      const aviso = document.querySelector(".modal-valor .aviso-modal");
+      if (aviso) aviso.textContent = "";
     });
   });
 }
@@ -215,37 +295,26 @@ function configurarGlobalClickCloser() {
   });
 }
 
+// Abas Dia inteiro / Manha / Tarde / Noite
 function inicializarFiltro() {
-  const dropdown = document.querySelector(".drop-down-filtro");
-  const opcoesLista = document.querySelector(".opcoes-filtro");
-  if (!dropdown || !opcoesLista) return;
+  const abas = document.querySelector(".filtro-periodo");
+  if (!abas) return;
 
-  const spanFiltro = dropdown.querySelector("span");
-
-  dropdown.addEventListener("click", (evento) => {
-    evento.stopPropagation();
-    opcoesLista.classList.toggle("ativo");
-  });
-
-  opcoesLista.querySelectorAll("li").forEach((opcao) => {
-    opcao.addEventListener("click", (evento) => {
-      evento.stopPropagation();
-      spanFiltro.textContent = opcao.textContent;
-      dropdown.dataset.filtro = opcao.dataset.opcao;
-      opcoesLista.classList.remove("ativo");
+  abas.querySelectorAll("button").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      abas.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("ativo", b === botao);
+        b.setAttribute("aria-pressed", String(b === botao));
+      });
+      abas.dataset.filtro = botao.dataset.opcao;
       filtrarAgendaAtiva();
     });
-  });
-
-  document.addEventListener("click", () => {
-    opcoesLista.classList.remove("ativo");
   });
 }
 
 function filtrarAgendaAtiva() {
-  const dropdown = document.querySelector(".drop-down-filtro");
-  if (!dropdown) return;
-  const filtroAtivo = dropdown.dataset.filtro || "tudo";
+  const abas = document.querySelector(".filtro-periodo");
+  const filtroAtivo = (abas && abas.dataset.filtro) || "tudo";
   agendaUI.filtrarAgenda(filtroAtivo);
 }
 

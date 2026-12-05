@@ -84,3 +84,16 @@ export async function agendarHorario(idFuncionario, nomesServicos, nomeCliente, 
   });
   return await resposta.json();
 }
+
+// Atualiza o agendamento (PUT): manda so os campos que mudaram
+export async function atualizarAgendamento(idAgendamento, campos) {
+  const resposta = await fetch(`/agendar/${encodeURIComponent(idAgendamento)}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": csrfToken,
+    },
+    body: JSON.stringify(campos),
+  });
+  return await resposta.json();
+}

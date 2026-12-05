@@ -7,6 +7,7 @@ from services.agendamento_service.dias_com_agendamento_service import DiasComAge
 from services.agendamento_service.calcular_faturamento_service import CalcularFaturamentoService
 from services.agendamento_service.confirmar_pagamento_service import ConfirmarPagamentoService
 from services.agendamento_service.excluir_agendamento_service import ExcluirAgendamentoService
+from services.agendamento_service.atualizar_agendamento_service import AtualizarAgendamentoService
 from services.cliente_service.buscar_nome_cliente_service import BuscarNomeClienteService
 from services.servico_service.buscar_servico_service import BuscarServicoService
 
@@ -125,3 +126,17 @@ def excluirHorario():
         return jsonify({"mensagem": "Horário excluído com sucesso", "sucesso": True}),200
     except AgendaPy as e:
         return jsonify({"mensagem": str(e), "sucesso": False}),400
+
+
+#Atualiza o agendamento: o JSON traz so os campos que mudaram na tela
+#(o repository confere com o banco e grava so o que for diferente)
+@agendamento_bp.put('/<int:agendamento_id>')
+@login_required
+def atualizar_agendamento(agendamento_id):
+    dados = request.get_json(silent=True) or {}
+
+    try:
+        alterados = AtualizarAgendamentoService().executar(agendamento_id, dados)
+        return jsonify({"sucesso": True, "alterados": alterados}), 200
+    except AgendaPy as e:
+        return jsonify({"sucesso": False, "mensagem": str(e)}), 400

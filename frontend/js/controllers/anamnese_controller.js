@@ -7,7 +7,7 @@ const wrapperTabela = document.querySelector(".tabela-fichas");
 const elementoVazio = document.querySelector(".fichas-vazio");
 const contadorFichas = document.querySelector(".contador-fichas");
 const inputBusca = document.querySelector(".busca-ficha");
-const dropdownFiltro = document.querySelector(".filtro-anamnese .drop-down-filtro");
+const abasPeriodo = document.querySelector(".filtro-periodo-anamnese");
 
 const modalElementos = {
   inicial: document.querySelector(".anamnese-inicial"),
@@ -57,7 +57,7 @@ function aplicarFiltros() {
   );
 
   anamneseUi.renderizarTabela(fichasFiltradas, corpoTabela);
-  anamneseUi.atualizarContador(fichasFiltradas.length, contadorFichas);
+  anamneseUi.atualizarContador(fichasFiltradas, contadorFichas);
   anamneseUi.mostrarEstadoVazio(fichasFiltradas.length === 0, wrapperTabela, elementoVazio);
 }
 
@@ -67,15 +67,15 @@ function configurarBusca() {
 }
 
 function configurarFiltroPeriodo() {
-  if (!dropdownFiltro) return;
+  if (!abasPeriodo) return;
 
-  const rotulo = dropdownFiltro.querySelector("span");
-  const opcoes = dropdownFiltro.querySelectorAll(".opcoes-filtro li");
-
-  opcoes.forEach((opcao) => {
-    opcao.addEventListener("click", () => {
-      periodoAtivo = opcao.dataset.opcao;
-      rotulo.innerText = opcao.innerText;
+  abasPeriodo.querySelectorAll("button").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      abasPeriodo.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("ativo", b === botao);
+        b.setAttribute("aria-pressed", String(b === botao));
+      });
+      periodoAtivo = botao.dataset.opcao;
       aplicarFiltros();
     });
   });

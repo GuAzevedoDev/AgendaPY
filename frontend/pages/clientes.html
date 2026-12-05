@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site so tem tema claro: impede o Chrome do Android de escurecer sozinho -->
+  <meta name="color-scheme" content="light only">
   <link rel="icon" type="image/svg+xml" href="/static/imgs/logo_borboleta.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,85 +80,70 @@
   <div class="main">
     <div class="header-main">
       <div class="mostra">
-        <h2 class="cor-2 titulo">Clientes</h2>
+        <h2 class="titulo-pagina">Clientes</h2>
+        <span class="subtitulo-pagina clientes-contador"></span>
       </div>
-      <button class="btn" onclick="abreModal('cliente')">+ Novo cliente</button>
-    </div>
-
-    <div class="search-container">
-      <div class="search-wrapper">
-        <input type="text" placeholder="Pesquisar cliente..." class="search-input">
-        <button class="search-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-      </div>
+      <button type="button" class="btn btn-nova-cliente" onclick="abreModal('cliente')" aria-label="Nova cliente">+ Nova cliente</button>
     </div>
 
     <div class="clientes-grid">
-      <!-- Coluna esquerda (Lista de clientes) -->
+      <!-- Lista de clientes -->
       <div class="clientes-lista-card">
-        <h2 class="cor-2 card-titulo">Clientes</h2>
-        <div class="clientes-lista-wrapper">
-          <ul class="clientes-lista">
-
-          </ul>
+        <div class="search-wrapper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.65 16.65"/></svg>
+          <input type="search" placeholder="Buscar cliente" class="search-input" aria-label="Buscar cliente">
         </div>
+        <ul class="clientes-lista"></ul>
       </div>
 
-      <!-- Coluna direita (Detalhes do cliente) -->
+      <!-- Detalhes da cliente (no celular abre de baixo para cima) -->
       <div class="cliente-detalhes-secao">
-        <button type="button" class="btn-voltar-cliente" aria-label="Voltar">
+        <button type="button" class="btn-voltar-cliente" aria-label="Voltar para a lista">
           <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M19 9H1M1 9L9 17M1 9L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <!-- Card Detalhes Basicos -->
-        <div class="cliente-detalhes-card">
-          <div class="cliente-detalhes-header">
-            <div class="cliente-inicial grande">A</div>
-            <div>
-              <h2 class="cor-2">Ana Azevedo</h2>
-              <span class="cor-3">(31) 99999-9999</span>
-            </div>
-            <button type="button" class="btn-excluir-cliente" title="Excluir cliente" aria-label="Excluir cliente">
-              <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="cliente-detalhes-header">
+          <div class="cliente-inicial grande"></div>
+          <div class="cliente-detalhes-nome">
+            <h2></h2>
+            <span></span>
+          </div>
+          <button type="button" class="btn-excluir-cliente" title="Excluir cliente" aria-label="Excluir cliente">
+            <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 5H17M6 5V3C6 2.44772 6.44772 2 7 2H11C11.5523 2 12 2.44772 12 3V5M14.5 5V17C14.5 18.1046 13.6046 19 12.5 19H5.5C4.39543 19 3.5 18.1046 3.5 17V5H14.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+          </button>
+        </div>
+
+        <div class="cliente-metricas">
+          <div class="metrica-item">
+            <span class="metrica-label">Agendamentos</span>
+            <span class="metrica-valor"></span>
           </div>
-          <div class="cliente-metricas">
-            <div class="metrica-item">
-              <span class="cor-3 metrica-label">Total de Agendamentos</span>
-              <span class="cor-p1 metrica-valor">12</span>
-            </div>
-            <div class="metrica-item">
-              <span class="cor-3 metrica-label">Último Atendimento</span>
-              <span class="cor-2 metrica-valor">18/07/2026</span>
-            </div>
+          <div class="metrica-item">
+            <span class="metrica-label">Último atendimento</span>
+            <span class="metrica-valor"></span>
           </div>
         </div>
 
-        <!-- Secao ultimos agendamentos -->
         <div class="ultimos-agendamentos">
-          <h3 class="cor-2 secao-titulo">Últimos agendamentos</h3>
-
-          <div class="agendamentos-historico-lista">
-
-
-          </div>
+          <h3 class="secao-titulo">Histórico</h3>
+          <div class="agendamentos-historico-lista"></div>
         </div>
       </div>
     </div>
   </div>
+  <div class="overlay-cliente"></div>
 </main>
 
 <dialog class="modal-cliente modal-container">
   <div class="header-modal">
-    <h1 class="texto">Novo cliente</h1>
-    <button onclick="fechaModal('cliente')">
+    <div>
+      <h1 class="texto">Nova cliente</h1>
+      <span class="modal-subtitulo">Fica salva para os próximos agendamentos</span>
+    </div>
+    <button type="button" onclick="fechaModal('cliente')" aria-label="Fechar">
       <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path opacity="0.5" d="M27.5775 15C27.5775 21.9035 21.9652 27.5 15.0422 27.5C8.11909 27.5 2.50684 21.9035 2.50684 15C2.50684 8.09644 8.11909 2.5 15.0422 2.5C21.9652 2.5 27.5775 8.09644 27.5775 15Z" fill="#D3D3D3" />
         <path d="M11.2436 11.2121C11.6108 10.846 12.206 10.846 12.5732 11.2121L15.0422 13.6742L17.5113 11.2121C17.8785 10.846 18.4737 10.846 18.8408 11.2121C19.208 11.5782 19.208 12.1718 18.8408 12.538L16.3719 15L18.8408 17.462C19.208 17.8281 19.208 18.4217 18.8408 18.7879C18.4737 19.154 17.8784 19.154 17.5112 18.7879L15.0422 16.3259L12.5733 18.7879C12.2061 19.154 11.6108 19.154 11.2436 18.7879C10.8765 18.4217 10.8765 17.8282 11.2436 17.4621L13.7127 15L11.2436 12.5379C10.8765 12.1718 10.8765 11.5782 11.2436 11.2121Z" fill="#B8B1AE" />
@@ -166,15 +153,12 @@
 
   <div class="main-modal">
     <form action="" id="formNovoCliente">
-      <ol>
-        <li>
-          <h2>1. Dados do cliente</h2>
-          <input type="text" placeholder="Nome" name="nomeNovoCliente" class="nomeNovoCliente" required>
-          <input type="text" placeholder="Numero" name="numeroNovoCliente" class="numeroNovoCliente" required>
-        </li>
-      </ol>
+      <label for="nomeNovoCliente">Nome</label>
+      <input type="text" id="nomeNovoCliente" placeholder="Nome completo" name="nomeNovoCliente" class="nomeNovoCliente" autocomplete="off" required>
+      <label for="numeroNovoCliente">Número</label>
+      <input type="text" id="numeroNovoCliente" placeholder="(31) 90000-0000" name="numeroNovoCliente" class="numeroNovoCliente" inputmode="tel" autocomplete="off" required>
     </form>
-    <span class="aviso-modal"></span>
+    <span class="aviso-modal" role="alert"></span>
   </div>
 
   <div class="footer-modal">
