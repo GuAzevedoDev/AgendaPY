@@ -11,7 +11,8 @@ class Agendamentos(Base):
   funcionario_id = db.Column(db.Integer,db.ForeignKey("funcionarios.id"))
   horario = db.Column(db.Time,nullable = False)
   data = db.Column(db.Date,nullable = False)
-  valor_pago = db.Column(db.Integer,nullable = True )
+  #Numeric(10,2) guarda os centavos; asdecimal=False devolve float, como o resto do codigo espera
+  valor_pago = db.Column(db.Numeric(10,2,asdecimal = False),nullable = True )
   forma_pagamento = db.Column(db.String,nullable = True)
   observacao = db.Column(db.String,nullable = True)
   status = db.Column(db.Enum('confirmado','cancelado','ocupado',name = 'status_type'),default='ocupado')

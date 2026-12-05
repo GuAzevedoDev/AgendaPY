@@ -73,4 +73,5 @@ class AtualizarAgendamentoService:
 
     if valor_formatado <= 0:
       raise AgendamentoError("Valor inválido")
-    return valor_formatado
+    #Duas casas, como no banco: assim "60,555" e comparado ja arredondado
+    return round(valor_formatado, 2)
