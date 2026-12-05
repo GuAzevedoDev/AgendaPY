@@ -21,6 +21,10 @@ COPY . .
 RUN useradd --create-home appuser && chown -R appuser:appuser /app
 USER appuser
 
+# O back-end (app.py, gunicorn.conf.py, migrations) fica em backend/ e le o
+# front-end de ../frontend, entao o processo roda de dentro de backend/.
+WORKDIR /app/backend
+
 EXPOSE 8000
 
-ENTRYPOINT ["./entrypoint.sh"]
+ENTRYPOINT ["/app/entrypoint.sh"]
