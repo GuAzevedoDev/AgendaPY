@@ -85,6 +85,7 @@
 
   .header-bg {
     grid-column: unset;
+    width: auto;
     height: auto;
   }
 
@@ -94,10 +95,21 @@
     width: 280px;
     max-width: 82vw;
     height: 100vh;
+    /* espaco no topo para o botao X (fixo em 16px + 44px de altura) */
+    padding: 76px 16px 20px;
+    border: none;
+    border-radius: 0 24px 24px 0;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
     z-index: 1000;
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Na gaveta os textos aparecem sempre */
+  .header .menu-rotulo,
+  .header .header-marca-texto,
+  .header .usuario-text {
+    opacity: 1;
   }
 
   .header.menu-aberto {
